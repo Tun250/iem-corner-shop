@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>IEM CORNER — Hi-Fi In-Ear Monitors</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      background-color: #09090b;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .aspect-card-34 {
+      aspect-ratio: 3 / 4;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#09090b] text-white antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/90 bg-[#09090b]/95 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-3 py-2.5 sm:px-4">
+      <div class="flex items-center gap-2">
+        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#facc15] text-black font-black text-sm tracking-tighter">
+          IC
+        </div>
+        <div>
+          <div class="text-sm font-black tracking-wide leading-none">IEM CORNER</div>
+          <div class="text-[10px] text-zinc-400 leading-tight mt-0.5">Hi-Fi Audio Shop</div>
+        </div>
+      </div>
+      <a
+        href="https://t.me/iphonecovermm"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-full border border-[#facc15]/40 bg-[#facc15]/10 px-3 py-1.5 text-[11px] font-bold text-[#facc15] hover:bg-[#facc15] hover:text-black transition"
+      >
+        <span>@iphonecovermm</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-3 pb-14 pt-3 sm:px-4">
+
+    <!-- Compact Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-[#09090b] to-zinc-900 p-4 sm:p-6 mb-4">
+      <div class="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#facc15]/15 blur-2xl"></div>
+      <div class="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="inline-block rounded-full bg-[#facc15] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-black">
+            Official Store
+          </span>
+          <h1 class="mt-2 text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
+            HI-FI SOUND. <span class="text-[#facc15]">HONEST PRICES.</span>
+          </h1>
+          <div class="mt-2 flex flex-wrap gap-1.5 text-[10px] font-semibold text-zinc-300">
+            <span class="rounded-md border border-zinc-700 bg-zinc-900/80 px-2 py-0.5">Cash</span>
+            <span class="rounded-md border border-zinc-700 bg-zinc-900/80 px-2 py-0.5">KPay</span>
+            <span class="rounded-md border border-zinc-700 bg-zinc-900/80 px-2 py-0.5">Wave</span>
+            <span class="rounded-md border border-zinc-700 bg-zinc-900/80 px-2 py-0.5">Fast Delivery</span>
+          </div>
+        </div>
+        <div class="flex shrink-0">
+          <a
+            href="https://t.me/iphonecovermm"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#facc15] px-4 py-2.5 text-xs font-black uppercase tracking-wide text-black hover:bg-yellow-300 transition"
+          >
+            Order on Telegram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Sort Controls -->
+    <section class="mb-3 space-y-2.5">
+      <div class="relative">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search IEM name, model, driver, or specs..."
+          class="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-2.5 pl-9 pr-9 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none focus:border-[#facc15]"
+        />
+        <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full bg-zinc-800 px-2 py-0.5 text-xs font-bold text-zinc-300 hover:text-white"
+          aria-label="Clear search"
+        >
+          ×
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <button data-sort="featured" class="sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black">
+            Featured
+          </button>
+          <button data-sort="low" class="sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition">
+            Price: Low → High
+          </button>
+          <button data-sort="high" class="sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition">
+            Price: High → Low
+          </button>
+        </div>
+        <div class="flex items-center gap-2 text-[11px] text-zinc-400">
+          <span id="syncDot" class="h-1.5 w-1.5 rounded-full bg-zinc-600" title="Price sync status"></span>
+          <span id="resultCount">4 IEMs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strict 2x2 Product Grid (3:4 Portrait Cards) -->
+    <section id="productGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3.5"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 py-12 text-center">
+      <p class="text-sm font-bold text-white">No IEMs match your search</p>
+      <p class="mt-1 text-xs text-zinc-400">Try a different model name or clear the filter.</p>
+      <button id="resetSearchBtn" type="button" class="mt-4 rounded-xl bg-[#facc15] px-4 py-2 text-xs font-black text-black">
+        Reset Search
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
+    <div class="relative flex max-h-[94vh] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border border-zinc-800 bg-[#09090b] shadow-2xl">
+
+      <!-- Modal Header (ONLY Status Badge + Close Button) -->
+      <div class="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+        <span id="modalStatus" class="rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider"></span>
+        <button id="closeModalBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700 bg-zinc-900 text-lg font-bold text-white hover:border-[#facc15]">
+          ×
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="flex-1 overflow-y-auto px-4 pb-24 pt-3">
+
+        <!-- Swipeable 1:1 Main Carousel -->
+        <div class="relative aspect-square w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+          <div id="carouselTrack" class="flex h-full w-full overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar"></div>
+
+          <button id="prevSlideBtn" type="button" class="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white border border-zinc-700 hover:border-[#facc15]" aria-label="Previous photo">
+            ‹
+          </button>
+          <button id="nextSlideBtn" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/70 text-white border border-zinc-700 hover:border-[#facc15]" aria-label="Next photo">
+            ›
+          </button>
+
+          <div id="slideDots" class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1"></div>
+        </div>
+
+        <!-- Photo-Only Scrollable Thumbnail Strip (4 visible at a time, NO captions) -->
+        <div id="thumbStrip" class="mt-2.5 flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Title, Model-Only Subtitle, Price -->
+        <div class="mt-4">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 id="modalName" class="text-xl font-black uppercase tracking-tight text-white"></h2>
+              <p id="modalModel" class="mt-0.5 text-xs text-zinc-400"></p>
+            </div>
+            <div id="modalPrice" class="shrink-0 text-right text-lg font-black text-[#facc15]"></div>
+          </div>
+          <p id="modalDescription" class="mt-2 text-xs leading-relaxed text-zinc-300"></p>
+        </div>
+
+        <!-- Color Selector -->
+        <div class="mt-4">
+          <div class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">Color Finish</div>
+          <div id="modalColors" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Cable Selector -->
+        <div class="mt-4">
+          <div class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-400">Cable Option</div>
+          <div id="modalCables" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Technical Specifications -->
+        <div class="mt-5">
+          <div class="mb-2 text-[11px] font-bold uppercase tracking-wider text-[#facc15]">Technical Specifications</div>
+          <div id="modalSpecs" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sticky Bottom Order Bar -->
+      <div class="absolute bottom-0 left-0 right-0 flex items-center gap-2 border-t border-zinc-800 bg-[#09090b]/95 px-4 py-3 backdrop-blur">
+        <button
+          id="copyOrderBtn"
+          type="button"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 text-[#facc15] hover:border-[#facc15] transition"
+          title="Copy Order Text"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+        </button>
+        <a
+          id="telegramOrderLink"
+          href="https://t.me/iphonecovermm"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#facc15] px-4 text-xs font-black uppercase tracking-wide text-black hover:bg-yellow-300 transition"
+        >
+          <span>Order via Telegram</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-[#facc15] px-4 py-1.5 text-xs font-black text-black shadow-lg">
+    Order text copied!
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. GOOGLE SHEETS LIVE PRICE & STATUS SYNC
+    // Replace YOUR_EXEC_URL with your Google Apps Script Web App URL
+    // Only updates price & IN STOCK / OUT OF STOCK (never shows stock count)
+    // =========================================================
+    const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864EAT4AE1DjlM_zRvSXcpZX6rQ0ZuX0DC3POVbFJEm_xWVy8TkQz/exec';
+    const TELEGRAM_USER = 'iphonecovermm';
+
+    // =========================================================
+    // 2. PRODUCT CATALOG (Edit items, photos/, prices, specs here)
+    // Put photos inside: photos/<item-folder>/<filename>.jpg
+    // =========================================================
+    const PRODUCTS = [
+      {
+        id: 'qkz-ak6-pro',
+        name: 'QKZ AK6 Pro',
+        model: 'AK6 Pro',
+        price: '35,000 Ks',
+        priceNum: 35000,
+        status: 'IN STOCK',
+        description: 'Punchy bass dynamic driver IEM with detachable 2-pin cable and comfortable over-ear fit for daily music and gaming.',
+        colors: ['Black', 'White', 'Green', 'Purple'],
+        cables: ['3.5mm Standard', '3.5mm With Mic'],
+        images: [
+          'photos/qkz-ak6-pro/black.jpg',
+          'photos/qkz-ak6-pro/white.jpg',
+          'photos/qkz-ak6-pro/green.jpg',
+          'photos/qkz-ak6-pro/purple.jpg',
+          'photos/qkz-ak6-pro/box.jpg'
+        ],
+        specs: {
+          Driver: '11mm Dynamic Driver',
+          Impedance: '16Ω',
+          Sensitivity: '98dB',
+          Frequency: '20Hz – 40,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.2m Detachable'
+        }
+      },
+      {
+        id: 'kz-edx-lite',
+        name: 'KZ EDX Lite',
+        model: 'EDX Lite',
+        price: '37,000 Ks',
+        priceNum: 37000,
+        status: 'IN STOCK',
+        description: 'Clean V-shaped sound with lightweight ergonomic resin shell and strong vocal clarity.',
+        colors: ['Black', 'Clear', 'White'],
+        cables: ['3.5mm Standard', '3.5mm With Mic'],
+        images: [
+          'photos/kz-edx-lite/black.jpg',
+          'photos/kz-edx-lite/clear.jpg',
+          'photos/kz-edx-lite/white.jpg',
+          'photos/kz-edx-lite/box.jpg'
+        ],
+        specs: {
+          Driver: '10mm Super-Linear DD',
+          Impedance: '23Ω',
+          Sensitivity: '108dB',
+          Frequency: '20Hz – 40,000Hz',
+          Connector: '0.75mm 2-Pin (C-Pin)',
+          Cable: '1.2m Flat Oxygen-Free'
+        }
+      },
+      {
+        id: 'qkz-zxt',
+        name: 'QKZ ZXT',
+        model: 'ZXT',
+        price: '45,000 Ks',
+        priceNum: 45000,
+        status: 'IN STOCK',
+        description: 'Clear treble and balanced bass tuning with sleek translucent shell design.',
+        colors: ['Black', 'Purple', 'Yellow'],
+        cables: ['3.5mm Standard', '3.5mm With Mic'],
+        images: [
+          'photos/qkz-zxt/black.jpg',
+          'photos/qkz-zxt/purple.jpg',
+          'photos/qkz-zxt/yellow.jpg',
+          'photos/qkz-zxt/box.jpg'
+        ],
+        specs: {
+          Driver: '10mm Dynamic Driver',
+          Impedance: '17Ω',
+          Sensitivity: '109dB',
+          Frequency: '10Hz – 20,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.2m Silver-Plated'
+        }
+      },
+      {
+        id: 'kz-edx-pro',
+        name: 'KZ EDX Pro',
+        model: 'EDX Pro',
+        price: '48,000 Ks',
+        priceNum: 48000,
+        status: 'IN STOCK',
+        description: 'Dual magnetic circuit dynamic driver delivering deeper sub-bass and crisp detail.',
+        colors: ['Black', 'Cyan', 'Clear'],
+        cables: ['3.5mm Standard', '3.5mm With Mic'],
+        images: [
+          'photos/kz-edx-pro/black.jpg',
+          'photos/kz-edx-pro/cyan.jpg',
+          'photos/kz-edx-pro/clear.jpg',
+          'photos/kz-edx-pro/box.jpg'
+        ],
+        specs: {
+          Driver: '10mm Dual Magnetic DD',
+          Impedance: '24Ω',
+          Sensitivity: '112dB',
+          Frequency: '10Hz – 20,000Hz',
+          Connector: '0.75mm 2-Pin (C-Pin)',
+          Cable: '1.25m OFC Flat'
+        }
+      }
+    ];
+
+    // Fallback SVG generator if local photo file is not uploaded yet
+    function makeFallbackSvg(label) {
+      const safe = String(label || 'IEM').replace(/[<>&'"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#facc15" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#09090b" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <path d="M190 360 C150 220, 210 150, 275 180 C305 195, 295 250, 270 280" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+        <path d="M410 360 C450 220, 390 150, 325 180 C295 195, 305 250, 330 280" fill="none" stroke="#facc15" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="245" cy="310" r="68" fill="#18181b" stroke="#facc15" stroke-width="8"/>
+        <circle cx="355" cy="310" r="68" fill="#18181b" stroke="#facc15" stroke-width="8"/>
+        <polygon points="245,278 273,328 217,328" fill="none" stroke="#facc15" stroke-width="5"/>
+        <polygon points="355,278 383,328 327,328" fill="none" stroke="#facc15" stroke-width="5"/>
+        <text x="300" y="470" text-anchor="middle" fill="#ffffff" font-family="system-ui, sans-serif" font-size="28" font-weight="800">${safe}</text>
+        <text x="300" y="505" text-anchor="middle" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="16">IEM CORNER</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    // State
+    let currentSort = 'featured';
+    let searchQuery = '';
+    let activeProduct = null;
+    let selectedColor = '';
+    let selectedCable = '';
+    let activeSlide = 0;
+
+    // Elements
+    const productGrid = document.getElementById('productGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultCount = document.getElementById('resultCount');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetSearchBtn = document.getElementById('resetSearchBtn');
+    const sortBtns = document.querySelectorAll('.sort-btn');
+    const syncDot = document.getElementById('syncDot');
+
+    const detailModal = document.getElementById('detailModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalStatus = document.getElementById('modalStatus');
+    const carouselTrack = document.getElementById('carouselTrack');
+    const prevSlideBtn = document.getElementById('prevSlideBtn');
+    const nextSlideBtn = document.getElementById('nextSlideBtn');
+    const slideDots = document.getElementById('slideDots');
+    const thumbStrip = document.getElementById('thumbStrip');
+    const modalName = document.getElementById('modalName');
+    const modalModel = document.getElementById('modalModel');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalColors = document.getElementById('modalColors');
+    const modalCables = document.getElementById('modalCables');
+    const modalSpecs = document.getElementById('modalSpecs');
+    const copyOrderBtn = document.getElementById('copyOrderBtn');
+    const telegramOrderLink = document.getElementById('telegramOrderLink');
+    const toast = document.getElementById('toast');
+
+    function statusBadgeClass(status) {
+      return status === 'IN STOCK'
+        ? 'bg-[#facc15] text-black'
+        : 'bg-zinc-800 text-zinc-300 border border-zinc-600';
+    }
+
+    function getFilteredProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      let list = PRODUCTS.filter(p => {
+        if (!q) return true;
+        const specText = Object.values(p.specs || {}).join(' ').toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.model.toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q) ||
+          specText.includes(q)
+        );
+      });
+
+      if (currentSort === 'low') {
+        list = [...list].sort((a, b) => a.priceNum - b.priceNum);
+      } else if (currentSort === 'high') {
+        list = [...list].sort((a, b) => b.priceNum - a.priceNum);
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const items = getFilteredProducts();
+      resultCount.textContent = `${items.length} ${items.length === 1 ? 'IEM' : 'IEMs'}`;
+
+      if (!items.length) {
+        productGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      productGrid.innerHTML = items.map(p => {
+        const cover = p.images[0] || '';
+        const fallback = makeFallbackSvg(p.name);
+        const orderLabel = p.status === 'IN STOCK' ? 'Order' : 'Inquire';
+
+        return `
+          <article class="aspect-card-34 flex flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/80 hover:border-[#facc15]/60 transition">
+            <div class="relative flex-1 min-h-0 overflow-hidden bg-zinc-950 cursor-pointer" onclick="openModal('${p.id}')">
+              <img
+                src="${cover}"
+                onerror="this.onerror=null;this.src='${fallback}'"
+                alt="${p.name}"
+                class="h-full w-full object-cover transition duration-300 hover:scale-105"
+                loading="lazy"
+              />
+              <span class="absolute left-2 top-2 rounded-full px-2 py-0.5 text-[9px] font-black uppercase tracking-wider shadow ${statusBadgeClass(p.status)}">
+                ${p.status}
+              </span>
+            </div>
+            <div class="bg-zinc-950/95 border-t border-zinc-800 p-2 sm:p-2.5">
+              <h3 class="truncate text-xs sm:text-sm font-black text-white leading-tight">${p.name}</h3>
+              <div class="mt-0.5 text-xs sm:text-sm font-black text-[#facc15]">${p.price}</div>
+              <div class="mt-1.5 grid grid-cols-2 gap-1.5">
+                <button
+                  type="button"
+                  onclick="openModal('${p.id}')"
+                  class="rounded-lg border border-zinc-700 bg-zinc-900 py-1.5 text-[10px] sm:text-[11px] font-bold text-white hover:border-[#facc15]"
+                >
+                  Specs
+                </button>
+                <button
+                  type="button"
+                  onclick="openModal('${p.id}')"
+                  class="rounded-lg bg-[#facc15] py-1.5 text-[10px] sm:text-[11px] font-black text-black hover:bg-yellow-300"
+                >
+                  ${orderLabel}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function buildOrderMessage() {
+      if (!activeProduct) return '';
+      const actionText = activeProduct.status === 'IN STOCK' ? 'Order' : 'Inquiry';
+      return `${actionText} - IEM CORNER\nModel: ${activeProduct.name}\nColor: ${selectedColor}\nCable: ${selectedCable}\nPrice: ${activeProduct.price}`;
+    }
+
+    function updateOrderLinks() {
+      const msg = buildOrderMessage();
+      telegramOrderLink.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
+      telegramOrderLink.querySelector('span').textContent =
+        activeProduct && activeProduct.status === 'IN STOCK' ? 'Order via Telegram' : 'Inquire via Telegram';
+    }
+
+    function goToSlide(index) {
+      if (!activeProduct) return;
+      const total = activeProduct.images.length;
+      activeSlide = (index + total) % total;
+      const slideWidth = carouselTrack.clientWidth;
+      carouselTrack.scrollTo({ left: slideWidth * activeSlide, behavior: 'smooth' });
+      updateSlideUI();
+    }
+
+    function updateSlideUI() {
+      const dots = slideDots.querySelectorAll('span');
+      dots.forEach((d, i) => {
+        d.className = i === activeSlide
+          ? 'h-1.5 w-4 rounded-full bg-[#facc15] transition-all'
+          : 'h-1.5 w-1.5 rounded-full bg-zinc-500/70 transition-all';
+      });
+      const thumbs = thumbStrip.querySelectorAll('button');
+      thumbs.forEach((t, i) => {
+        t.classList.toggle('border-[#facc15]', i === activeSlide);
+        t.classList.toggle('border-zinc-800', i !== activeSlide);
+      });
+    }
+
+    function renderSelectors() {
+      modalColors.innerHTML = activeProduct.colors.map(c => {
+        const active = c === selectedColor;
+        return `<button type="button" onclick="selectColor('${c.replace(/'/g, "\\'")}')" class="rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+          active ? 'bg-[#facc15] text-black' : 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'
+        }">${c}</button>`;
+      }).join('');
+
+      modalCables.innerHTML = activeProduct.cables.map(cb => {
+        const active = cb === selectedCable;
+        return `<button type="button" onclick="selectCable('${cb.replace(/'/g, "\\'")}')" class="rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+          active ? 'bg-white text-black' : 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'
+        }">${cb}</button>`;
+      }).join('');
+    }
+
+    function selectColor(color) {
+      selectedColor = color;
+      renderSelectors();
+      updateOrderLinks();
+      // Jump to matching color photo if filename includes color name
+      const idx = activeProduct.images.findIndex(src => src.toLowerCase().includes(color.toLowerCase()));
+      if (idx !== -1) goToSlide(idx);
+    }
+
+    function selectCable(cable) {
+      selectedCable = cable;
+      renderSelectors();
+      updateOrderLinks();
+    }
+
+    function openModal(id) {
+      activeProduct = PRODUCTS.find(p => p.id === id);
+      if (!activeProduct) return;
+
+      selectedColor = activeProduct.colors[0] || 'Default';
+      selectedCable = activeProduct.cables[0] || '3.5mm Standard';
+      activeSlide = 0;
+
+      modalStatus.textContent = activeProduct.status;
+      modalStatus.className = `rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusBadgeClass(activeProduct.status)}`;
+      modalName.textContent = activeProduct.name;
+      modalModel.textContent = `Model: ${activeProduct.model}`;
+      modalPrice.textContent = activeProduct.price;
+      modalDescription.textContent = activeProduct.description || '';
+
+      const fallback = makeFallbackSvg(activeProduct.name);
+
+      carouselTrack.innerHTML = activeProduct.images.map((src, i) => `
+        <div class="h-full w-full shrink-0 snap-center bg-zinc-950">
+          <img
+            src="${src}"
+            onerror="this.onerror=null;this.src='${fallback}'"
+            alt="${activeProduct.name} photo ${i + 1}"
+            class="h-full w-full object-cover"
+          />
+        </div>
+      `).join('');
+
+      slideDots.innerHTML = activeProduct.images.map(() => `<span></span>`).join('');
+
+      thumbStrip.innerHTML = activeProduct.images.map((src, i) => `
+        <button
+          type="button"
+          onclick="goToSlide(${i})"
+          class="aspect-square w-[calc(25%-6px)] min-w-[68px] shrink-0 overflow-hidden rounded-xl border-2 bg-zinc-950 transition ${i === 0 ? 'border-[#facc15]' : 'border-zinc-800'}"
+          aria-label="View photo ${i + 1}"
+        >
+          <img
+            src="${src}"
+            onerror="this.onerror=null;this.src='${fallback}'"
+            alt="${activeProduct.name} thumbnail ${i + 1}"
+            class="h-full w-full object-cover"
+          />
+        </button>
+      `).join('');
+
+      modalSpecs.innerHTML = Object.entries(activeProduct.specs || {}).map(([k, v]) => `
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/70 p-2.5">
+          <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">${k}</div>
+          <div class="mt-0.5 text-xs font-bold text-white">${v}</div>
+        </div>
+      `).join('');
+
+      renderSelectors();
+      updateOrderLinks();
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      carouselTrack.scrollLeft = 0;
+      updateSlideUI();
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Events
+    closeModalBtn.addEventListener('click', closeModal);
+    detailModal.addEventListener('click', e => {
+      if (e.target === detailModal) closeModal();
+    });
+
+    prevSlideBtn.addEventListener('click', () => goToSlide(activeSlide - 1));
+    nextSlideBtn.addEventListener('click', () => goToSlide(activeSlide + 1));
+
+    carouselTrack.addEventListener('scroll', () => {
+      if (!activeProduct) return;
+      const w = carouselTrack.clientWidth || 1;
+      const idx = Math.round(carouselTrack.scrollLeft / w);
+      if (idx !== activeSlide && idx >= 0 && idx < activeProduct.images.length) {
+        activeSlide = idx;
+        updateSlideUI();
+      }
+    });
+
+    copyOrderBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildOrderMessage());
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = buildOrderMessage();
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 1800);
+    });
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProducts();
+      searchInput.focus();
+    });
+
+    resetSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderProducts();
+    });
+
+    sortBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSort = btn.dataset.sort;
+        sortBtns.forEach(b => {
+          const active = b.dataset.sort === currentSort;
+          b.className = active
+            ? 'sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
+            : 'sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+        });
+        renderProducts();
+      });
+    });
+
+    // Live POS Sync from Google Sheets
+    async function syncFromPOS() {
+      if (!SHOP_API_URL || SHOP_API_URL.includes('YOUR_EXEC_URL')) return;
+      try {
+        const res = await fetch(SHOP_API_URL);
+        const data = await res.json();
+        if (!data.ok || !Array.isArray(data.items)) return;
+
+        data.items.forEach(row => {
+          const item = PRODUCTS.find(p =>
+            (row.id && p.id.toLowerCase() === row.id.toLowerCase()) ||
+            (row.name && p.name.toLowerCase() === row.name.toLowerCase())
+          );
+          if (item) {
+            if (row.priceNum > 0) {
+              item.priceNum = row.priceNum;
+              item.price = row.priceNum.toLocaleString() + ' Ks';
+            }
+            item.status = row.status; // 'IN STOCK' or 'OUT OF STOCK'
+          }
+        });
+
+        syncDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400';
+        syncDot.title = 'Synced with POS';
+        renderProducts();
+      } catch (err) {
+        console.warn('Could not sync live prices from POS:', err);
+      }
+    }
+
+    // Init
+    renderProducts();
+    syncFromPOS();
+  </script>
+</body>
+</html>
