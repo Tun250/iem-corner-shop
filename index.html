@@ -706,23 +706,78 @@
       });
     });
 
-    // Optional live Google Sheets sync
+    // Live Google Sheets sync (supports both simple items & new POS cable variants)
     async function syncShopData() {
       if (!SHOP_API_URL) return;
       try {
-        const res = await fetch(SHOP_API_URL);
+        const res = await fetch(`${SHOP_API_URL}&t=${Date.now()}`);
         if (!res.ok) throw new Error('Network error');
         const data = await res.json();
-        const rows = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+        const rows = Array.isArray(data.items)
+          ? data.items
+          : (Array.isArray(data.inventory) ? data.inventory : (Array.isArray(data) ? data : []));
+
         rows.forEach(row => {
-          const prod = PRODUCTS.find(p => p.id === row.id);
+          const rowId = String(row.id || '').trim().toLowerCase();
+          const rowName = String(row.name || '').trim().toLowerCase();
+          const prod = PRODUCTS.find(p =>
+            (rowId && String(p.id || '').trim().toLowerCase() === rowId) ||
+            (rowName && String(p.name || '').trim().toLowerCase() === rowName)
+          );
           if (!prod) return;
-          if (typeof row.priceNum === 'number' && row.priceNum > 0) {
-            prod.priceNum = row.priceNum;
-            prod.price = formatKs(row.priceNum);
+
+          // Parse variants if present (supports array or JSON string)
+          let variants = [];
+          if (Array.isArray(row.variants)) {
+            variants = row.variants;
+          } else if (typeof row.variants === 'string' && row.variants.trim().startsWith('[')) {
+            try { variants = JSON.parse(row.variants); } catch {}
           }
-          if (row.status) prod.status = String(row.status).toUpperCase();
+
+          if (variants.length > 0) {
+            const newCablePrices = {};
+            let totalStock = 0;
+
+            variants.forEach(v => {
+              const cable = String(v.cable || '').trim();
+              const vPrice = Number(v.price) || 0;
+              const vStock = Number(v.stock) || 0;
+              totalStock += vStock;
+              if (cable && vPrice > 0) {
+                newCablePrices[cable] = vPrice;
+              }
+            });
+
+            if (Object.keys(newCablePrices).length > 0) {
+              prod.cablePrices = Object.assign({}, prod.cablePrices || {}, newCablePrices);
+              const minPrice = Math.min(...Object.values(newCablePrices));
+              prod.priceNum = minPrice;
+              prod.price = formatKs(minPrice);
+            }
+
+            if (row.status) {
+              prod.status = String(row.status).toUpperCase();
+            } else {
+              prod.status = totalStock > 0 ? 'IN STOCK' : 'OUT OF STOCK';
+            }
+          } else {
+            // Simple item without cable variants
+            const basePrice = typeof row.priceNum === 'number'
+              ? row.priceNum
+              : Number(row.price);
+            if (basePrice > 0) {
+              prod.priceNum = basePrice;
+              prod.price = formatKs(basePrice);
+            }
+
+            if (row.status) {
+              prod.status = String(row.status).toUpperCase();
+            } else if (row.stock !== undefined) {
+              prod.status = Number(row.stock) > 0 ? 'IN STOCK' : 'OUT OF STOCK';
+            }
+          }
         });
+
         syncDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400';
         renderProducts();
       } catch {
