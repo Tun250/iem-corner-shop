@@ -10,12 +10,12 @@ window.PRODUCTS.push({
   colors: ['Grey'],
   cables: ['Type-C to 3.5mm', 'Lightning to 3.5mm'],
   cablePrices: {
-    'Type-C to 3.5mm': 20000,
-    'Lightning to 3.5mm': 17000
+    'Type-C to 3.5mm': 17000,
+    'Lightning to 3.5mm': 20000
   },
   cableImages: {
     'Type-C to 3.5mm': 'photos/essager/tc.jpg',
-    'Lightning to 3.5mm': 'photos/essager/lighting.jpg'
+    'Lightning to 3.5mm': 'photos/essager/lightning.jpg'
   },
   images: [
     'photos/essager/img1.jpg',
@@ -24,7 +24,7 @@ window.PRODUCTS.push({
     'photos/essager/img4.jpg',
     'photos/essager/img5.jpg',
     'photos/essager/tc.jpg',
-    'photos/essager/lighting.jpg'
+    'photos/essager/lightning.jpg'
   ],
   specs: {
     Type: 'DAC Adapter Dongle',
