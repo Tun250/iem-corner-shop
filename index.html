@@ -549,6 +549,36 @@
       `).join('');
     }
 
+    // Smart photo switcher:
+    // 1. Color + Cable combo (variantImages['Color|Cable'])
+    // 2. Color only (colorImages['Color'])
+    // 3. Cable only (cableImages['Cable'])
+    function switchVariantImage() {
+      if (!activeProduct || !Array.isArray(activeProduct.images)) return;
+
+      let targetImg = null;
+
+      if (activeProduct.variantImages && selectedColor && selectedCable) {
+        const comboKey = `${selectedColor}|${selectedCable}`;
+        targetImg = activeProduct.variantImages[comboKey] || null;
+      }
+
+      if (!targetImg && activeProduct.colorImages && selectedColor) {
+        targetImg = activeProduct.colorImages[selectedColor] || null;
+      }
+
+      if (!targetImg && activeProduct.cableImages && selectedCable) {
+        targetImg = activeProduct.cableImages[selectedCable] || null;
+      }
+
+      if (targetImg) {
+        const imgIndex = activeProduct.images.indexOf(targetImg);
+        if (imgIndex !== -1) {
+          goToSlide(imgIndex);
+        }
+      }
+    }
+
     function renderSelectors(product) {
       modalColors.innerHTML = (product.colors || []).map(color => {
         const active = color === selectedColor;
@@ -573,6 +603,7 @@
           selectedColor = btn.dataset.color;
           renderSelectors(product);
           updateOrderLinks();
+          switchVariantImage();
         });
       });
 
@@ -581,14 +612,7 @@
           selectedCable = btn.dataset.cable;
           renderSelectors(product);
           updateModalPrice();
-
-          if (activeProduct.cableImages && activeProduct.cableImages[selectedCable]) {
-            const targetImg = activeProduct.cableImages[selectedCable];
-            const imgIndex = activeProduct.images.indexOf(targetImg);
-            if (imgIndex !== -1) {
-              goToSlide(imgIndex);
-            }
-          }
+          switchVariantImage();
         });
       });
     }
