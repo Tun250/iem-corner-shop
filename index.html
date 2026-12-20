@@ -182,7 +182,7 @@
           <div id="slideDots" class="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full bg-black/60 px-2.5 py-1"></div>
         </div>
 
-        <!-- Photo-Only Scrollable Thumbnail Strip (4 visible at a time, NO captions) -->
+        <!-- Photo-Only Scrollable Thumbnail Strip -->
         <div id="thumbStrip" class="mt-2.5 flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
 
         <!-- Title, Model-Only Subtitle, Price -->
@@ -247,6 +247,21 @@
     Order text copied!
   </div>
 
+  <!-- Load individual product files -->
+  <script>window.PRODUCTS = [];</script>
+  <script src="products/qkz-ak6-pro.js"></script>
+  <script src="products/kz-edx-lite.js"></script>
+  <script src="products/qkz-zxt.js"></script>
+  <script src="products/kz-edx-pro.js"></script>
+  <script src="products/qkz-enzo-pro.js"></script>
+  <script src="products/kz-edx-pro-2.js"></script>
+  <script src="products/kz-zsn-pro.js"></script>
+  <script src="products/cca-cra-pro.js"></script>
+  <script src="products/kz-gale-gaming.js"></script>
+  <script src="products/nd-venus.js"></script>
+  <script src="products/jcally-jm07l.js"></script>
+  <script src="products/essager-dac.js"></script>
+
   <script>
     // =========================================================
     // 1. GOOGLE SHEETS LIVE PRICE & STATUS SYNC
@@ -254,337 +269,36 @@
     const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864EAT4AE1DjlM_zRvSXcpZX6rQ0ZuX0DC3POVbFJEm_xWVy8TkQz/exec?action=shop';
     const TELEGRAM_USER = 'iphonecovermm';
 
-    // =========================================================
-    // 2. PRODUCT CATALOG
-    // TIP: For items with different prices per cable (e.g. 3.5mm vs Type-C),
-    // add `cablePrices: { '3.5mm With Mic': 48000, 'Type-C With Mic': 55000 }`
-    // For DAC items, add `category: 'DAC'`
-    // =========================================================
-    const PRODUCTS = [
-      {
-        id: 'qkz-ak6-pro',
-        name: 'QKZ AK6 Pro',
-        model: 'AK6 Pro',
-        category: 'IEM',
-        price: '35,000 Ks',
-        priceNum: 35000,
-        status: 'IN STOCK',
-        description: 'Punchy bass dynamic driver IEM with detachable 2-pin cable and comfortable over-ear fit for daily music and gaming.',
-        colors: ['Black', 'White', 'Green', 'Purple'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/qkz-ak6-pro/Img1.jpg',
-          'photos/qkz-ak6-pro/img2.jpg',
-          'photos/qkz-ak6-pro/black.jpg',
-          'photos/qkz-ak6-pro/white.jpg',
-          'photos/qkz-ak6-pro/green.jpg',
-          'photos/qkz-ak6-pro/purple.jpg'
-        ],
-        specs: {
-          Driver: '11mm Dynamic Driver',
-          Impedance: '16Ω',
-          Sensitivity: '98dB',
-          Frequency: '20Hz – 40,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.2m Detachable'
-        }
-      },
-      {
-        id: 'kz-edx-lite',
-        name: 'KZ EDX Lite',
-        model: 'EDX Lite',
-        category: 'IEM',
-        price: '37,000 Ks',
-        priceNum: 37000,
-        status: 'IN STOCK',
-        description: 'Clean V-shaped sound with lightweight ergonomic resin shell and strong vocal clarity.',
-        colors: ['Transparent Grey', 'Clear'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/kz-edx-lite/Img1.jpg',
-          'photos/kz-edx-lite/Img2.jpg',
-          'photos/kz-edx-lite/Img3.jpg',
-          'photos/kz-edx-lite/Img4.jpg',
-          'photos/kz-edx-lite/clear.jpg',
-          'photos/kz-edx-lite/transparent grey.jpg'
-        ],
-        specs: {
-          Driver: '10mm Super-Linear DD',
-          Impedance: '23Ω',
-          Sensitivity: '108dB',
-          Frequency: '20Hz – 40,000Hz',
-          Connector: '0.75mm 2-Pin (C-Pin)',
-          Cable: '1.2m Flat Oxygen-Free'
-        }
-      },
-      {
-        id: 'qkz-zxt',
-        name: 'QKZ ZXT',
-        model: 'ZXT',
-        category: 'IEM',
-        price: '45,000 Ks',
-        priceNum: 45000,
-        status: 'IN STOCK',
-        description: 'Clear treble and balanced bass tuning with sleek translucent shell design.',
-        colors: ['Black', 'Purple', 'Transparent'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/qkz-zxt/img1.png',
-          'photos/qkz-zxt/img2.png',
-          'photos/qkz-zxt/black.png',
-          'photos/qkz-zxt/transparent.jpg',
-          'photos/qkz-zxt/purple.jpg'
-        ],
-        specs: {
-          Driver: '10mm Dynamic Driver',
-          Impedance: '17Ω',
-          Sensitivity: '109dB',
-          Frequency: '10Hz – 20,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.2m Silver-Plated'
-        }
-      },
-      {
-        id: 'kz-edx-pro',
-        name: 'KZ EDX Pro',
-        model: 'EDX Pro',
-        category: 'IEM',
-        price: '48,000 Ks',
-        priceNum: 48000,
-        status: 'IN STOCK',
-        description: 'Dual magnetic circuit dynamic driver delivering deeper sub-bass and crisp detail.',
-        colors: ['Black', 'Transparent'],
-        cables: ['3.5mm With Mic' ],
+    // Products loaded from products/*.js
+    const PRODUCTS = window.PRODUCTS;
 
-        images: [
-          'photos/kz-edx-pro/img1.jpg',
-          'photos/kz-edx-pro/img2.jpg',
-          'photos/kz-edx-pro/img3.jpg',
-          'photos/kz-edx-pro/black.jpg',
-          'photos/kz-edx-pro/Transparent.jpg'
-        ],
-        specs: {
-          Driver: '10mm Dual Magnetic DD',
-          Impedance: '24Ω',
-          Sensitivity: '112dB',
-          Frequency: '10Hz – 20,000Hz',
-          Connector: '0.75mm 2-Pin (C-Pin)',
-          Cable: '1.25m OFC Flat'
+    // Auto-build `cableImages` ONLY for products that have BOTH Type-C and Lightning cables
+    // and have matching image files in `product.images`.
+    function applyDualCableImageMaps(products) {
+      products.forEach(p => {
+        if (!Array.isArray(p.cables)) return;
+        const typeCCable = p.cables.find(c => /type-?c|usb-?c/i.test(c));
+        const lightningCable = p.cables.find(c => /light(n)?ing/i.test(c));
+        if (!typeCCable || !lightningCable) return;
+
+        const images = Array.isArray(p.images) ? p.images : [];
+        const findImg = (patterns) => images.find(img => patterns.some(rx => rx.test(img)));
+
+        const tcImg = findImg([/(?:^|\/)tc\.[^./]+$/i, /type-?c/i, /usb-?c/i]);
+        const lightningImg = findImg([/(?:^|\/)light(n)?ing\.[^./]+$/i]);
+
+        if (tcImg && lightningImg) {
+          p.cableImages = Object.assign(
+            {
+              [typeCCable]: tcImg,
+              [lightningCable]: lightningImg
+            },
+            p.cableImages || {}
+          );
         }
-      },
-      {
-        id: 'qkz-enzo-pro',
-        name: 'QKZ Enzo Pro',
-        model: 'Enzo Pro',
-        category: 'IEM',
-        price: '40,000 Ks',
-        priceNum: 40000,
-        status: 'IN STOCK',
-        description: 'Balanced dynamic driver IEM delivering clear vocals, natural instrument separation, and smooth, fatigue-free treble.',
-        colors: ['Black', 'Transparent', 'Purple', 'Grey'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/qkz-enzo-pro/img1.jpg',
-          'photos/qkz-enzo-pro/img2.jpg',
-          'photos/qkz-enzo-pro/black.jpg',
-          'photos/qkz-enzo-pro/transparent.jpg',
-          'photos/qkz-enzo-pro/purple.jpg',
-          'photos/qkz-enzo-pro/grey.jpg'
-        ],
-        specs: {
-          Driver: '11mm Dynamic Driver',
-          Impedance: '16Ω',
-          Sensitivity: '105dB',
-          Frequency: '20Hz – 40,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.2m Detachable'
-        }
-      },
-      {
-        id: 'kz-edx-pro-2',
-        name: 'KZ EDX Pro 2',
-        model: 'EDX Pro 2',
-        category: 'IEM',
-        price: '75,000 Ks',
-        priceNum: 75000,
-        status: 'IN STOCK',
-        description: 'Upgraded dual-magnetic dynamic driver IEM offering energetic sound, clean vocals, and a detachable 2-pin cable.',
-        colors: ['Black'],
-        cables: ['3.5mm With Mic','Type-C With Mic'],
-        cablePrices: {
-          '3.5mm With Mic': 75000,
-          'Type-C With Mic': 85000 // Update with your actual Type-C price
-        },
-        images: [
-          'photos/kz-edx-pro2/img1.jpg',
-          'photos/kz-edx-pro2/img2.jpg',
-          'photos/kz-edx-pro2/img3.jpg',
-          'photos/kz-edx-pro2/img4.jpg',
-          'photos/kz-edx-pro2/black.jpg'
-        ],
-        specs: {
-          Driver: '10mm Super-Linear Dynamic Driver',
-          Impedance: '24Ω',
-          Sensitivity: '107dB',
-          Frequency: '10Hz – 20,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.2m Detachable'
-        }
-      },
-      {
-        id: 'kz-zsn-pro',
-        name: 'KZ ZSN PRO',
-        model: 'ZSN Pro',
-        category: 'IEM',
-        price: '0 Ks', // Update price
-        priceNum: 0,
-        status: 'IN STOCK',
-        description: 'Hybrid 1BA + 1DD driver IEM with a zinc-alloy faceplate, crisp highs, and strong detail retrieval for music and gaming.',
-        colors: ['Blue', 'Purple', 'Grey'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/kz-zsn-pro/img1.jpg',
-          'photos/kz-zsn-pro/img2.jpg',
-          'photos/kz-zsn-pro/img3.jpg',
-          'photos/kz-zsn-pro/blue.jpg',
-          'photos/kz-zsn-pro/purple.jpg',
-          'photos/kz-zsn-pro/grey.jpg'
-        ],
-        specs: {
-          Driver: '10mm Dynamic + 1 Balanced Armature',
-          Impedance: '24Ω',
-          Sensitivity: '112dB',
-          Frequency: '7Hz – 40,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.25m Detachable'
-        }
-      },
-      {
-        id: 'cca-cra-pro',
-        name: 'CCA CRA Pro',
-        model: 'CRA Pro',
-        category: 'IEM',
-        price: '80,000 Ks',
-        priceNum: 80000,
-        status: 'IN STOCK',
-        description: 'High-sensitivity dynamic driver IEM featuring deep sub-bass extension, airy treble, and a lightweight ergonomic shell.',
-        colors: ['Black', 'White'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/cca-cra-pro/img1.jpg',
-          'photos/cca-cra-pro/img2.jpg',
-          'photos/cca-cra-pro/img3.jpg',
-          'photos/cca-cra-pro/black.jpg',
-          'photos/cca-cra-pro/white.jpg'
-        ],
-        specs: {
-          Driver: 'DLC Diaphragm Dynamic Driver',
-          Impedance: '23Ω',
-          Sensitivity: '110dB',
-          Frequency: '20Hz – 40,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.25m Silver-Plated Detachable'
-        }
-      },
-      {
-        id: 'kz-gale-gaming',
-        name: 'KZ Gale Gaming',
-        model: 'Gale Gaming',
-        category: 'IEM',
-        price: '75,000 Ks',
-        priceNum: 75000,
-        status: 'IN STOCK',
-        description: 'Gaming-tuned dynamic driver IEM with accurate spatial imaging for clear footsteps, low latency, and crisp voice chat.',
-        colors: ['Black', 'White'],
-        cables: ['3.5mm With Mic'],
-        images: [
-          'photos/kz-gale/img1.jpg',
-          'photos/kz-gale/img2.jpg',
-          'photos/kz-gale/img3.jpg',
-          'photos/kz-gale/img4.jpg',
-          'photos/kz-gale/black.jpg',
-          'photos/kz-gale/white.jpg'
-        ],
-        specs: {
-          Driver: 'Super-Linear Dynamic Driver',
-          Impedance: '24Ω',
-          Sensitivity: '107dB',
-          Frequency: '10Hz – 20,000Hz',
-          Connector: '0.75mm 2-Pin',
-          Cable: '1.2m Dual-Mic Silver-Plated'
-        }
-      },
-      {
-        id: 'nd-venus',
-        name: 'ND Venus',
-        model: 'Venus',
-        category: 'IEM',
-        price: '0 Ks', // Update price
-        priceNum: 0,
-        status: 'IN STOCK',
-        description: 'Well-balanced dynamic driver IEM tuned for smooth vocals, rich mids, and comfortable long listening sessions.',
-        colors: ['Black'],
-        cables: ['Type-C With Mic'],
-        images: [
-          'photos/nd-venus/img1.jpg',
-          'photos/nd-venus/img2.jpg',
-          'photos/nd-venus/img3.jpg',
-          'photos/nd-venus/img4.jpg',
-          'photos/nd-venus/black.jpg'
-        ],
-        specs: {
-          Driver: 'Dynamic Driver',
-          Impedance: '26Ω',
-          Sensitivity: '105dB',
-          Frequency: '20Hz – 40,000Hz',
-          Connector: '0.75mm QDC 2-Pin',
-          Cable: '1.2m 4-Core Detachable'
-        }
-      },
-      // Example DAC items — update prices & photo paths as needed
-      {
-        id: 'jcally-jm07l',
-        name: 'JCALLY JM07L',
-        model: 'JM07L',
-        category: 'DAC',
-        price: '0 Ks', // Update price
-        priceNum: 0,
-        status: 'IN STOCK',
-        description: 'Compact Lightning to 3.5mm Hi-Fi DAC adapter dongle for clear audio output on iPhone and iPad.',
-        colors: ['Silver'],
-        cables: ['Lightning to 3.5mm'],
-        images: [
-          'photos/jcally-jm07l/img1.jpg'
-        ],
-        specs: {
-          Type: 'DAC Adapter Dongle',
-          Input: 'Lightning',
-          Output: '3.5mm Audio Jack',
-          Support: 'Inline Mic & Controls'
-        }
-      },
-      {
-        id: 'jcally-jm08l',
-        name: 'JCALLY JM08L',
-        model: 'JM08L',
-        category: 'DAC',
-        price: '0 Ks', // Update price
-        priceNum: 0,
-        status: 'IN STOCK',
-        description: 'Portable Lightning to 3.5mm DAC adapter with braided cable and clean signal amplification.',
-        colors: ['Silver'],
-        cables: ['Lightning to 3.5mm'],
-        images: [
-          'photos/jcally-jm08l/img1.jpg'
-        ],
-        specs: {
-          Type: 'DAC Adapter Dongle',
-          Input: 'Lightning',
-          Output: '3.5mm Audio Jack',
-          Support: 'Inline Mic & Controls'
-        }
-      }
-    ];
+      });
+    }
+    applyDualCableImageMaps(PRODUCTS);
 
     // Fallback SVG generator if local photo file is not uploaded yet
     function makeFallbackSvg(label) {
@@ -609,7 +323,6 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
-    // Price helpers (supports per-cable pricing)
     function formatKs(num) {
       return Number(num || 0).toLocaleString() + ' Ks';
     }
@@ -643,8 +356,8 @@
     }
 
     // State
-    let currentFilter = 'all'; // 'all' | 'type-c' | 'dac'
-    let currentSort = 'none';  // 'none' | 'low' | 'high'
+    let currentFilter = 'all';
+    let currentSort = 'none';
     let searchQuery = '';
     let activeProduct = null;
     let selectedColor = '';
@@ -688,7 +401,7 @@
     }
 
     function isTypeCProduct(p) {
-      return Array.isArray(p.cables) && p.cables.some(c => c.toLowerCase().includes('type-c') || c.toLowerCase().includes('usb-c'));
+      return Array.isArray(p.cables) && p.cables.some(c => /type-?c|usb-?c/i.test(c));
     }
 
     function isDacProduct(p) {
@@ -754,19 +467,12 @@
             </div>
             <div class="bg-zinc-950/95 border-t border-zinc-800 p-2 sm:p-2.5">
               <h3 class="truncate text-xs sm:text-sm font-black text-white leading-tight">${p.name}</h3>
-              <div class="mt-0.5 text-xs sm:text-sm font-black text-[#facc15]">${getCardPriceLabel(p)}</div>
-              <div class="mt-1.5 grid grid-cols-2 gap-1.5">
+              <div class="mt-1 flex items-center justify-between gap-1.5">
+                <span class="text-xs sm:text-sm font-black text-[#facc15]">${getCardPriceLabel(p)}</span>
                 <button
                   type="button"
                   onclick="openModal('${p.id}')"
-                  class="rounded-lg border border-zinc-700 bg-zinc-900 py-1.5 text-[10px] sm:text-[11px] font-bold text-white hover:border-[#facc15]"
-                >
-                  Specs
-                </button>
-                <button
-                  type="button"
-                  onclick="openModal('${p.id}')"
-                  class="rounded-lg bg-[#facc15] py-1.5 text-[10px] sm:text-[11px] font-black text-black hover:bg-yellow-300"
+                  class="rounded-lg bg-[#facc15] px-2 py-1 text-[10px] font-black uppercase text-black hover:bg-yellow-300 transition"
                 >
                   ${orderLabel}
                 </button>
@@ -777,205 +483,177 @@
       }).join('');
     }
 
-    function getActivePriceText() {
-      if (!activeProduct) return '';
-      const num = getCablePriceNum(activeProduct, selectedCable);
-      return formatKs(num);
+    function showToast(msg) {
+      toast.textContent = msg || 'Order text copied!';
+      toast.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.add('hidden'), 1800);
     }
 
-    function buildOrderMessage() {
+    function buildOrderText() {
       if (!activeProduct) return '';
-      const actionText = activeProduct.status === 'IN STOCK' ? 'Order' : 'Inquiry';
-      return `${actionText} - IEM CORNER\nModel: ${activeProduct.name}\nColor: ${selectedColor}\nCable: ${selectedCable}\nPrice: ${getActivePriceText()}`;
+      const price = formatKs(getCablePriceNum(activeProduct, selectedCable));
+      return `Hi @${TELEGRAM_USER}, I want to order:\n• Model: ${activeProduct.name}\n• Color: ${selectedColor}\n• Cable: ${selectedCable}\n• Price: ${price}`;
     }
 
     function updateOrderLinks() {
-      const msg = buildOrderMessage();
-      telegramOrderLink.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(msg)}`;
-      telegramOrderLink.querySelector('span').textContent =
-        activeProduct && activeProduct.status === 'IN STOCK' ? 'Order via Telegram' : 'Inquire via Telegram';
+      const text = buildOrderText();
+      telegramOrderLink.href = `https://t.me/${TELEGRAM_USER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function updateModalPrice() {
+      if (!activeProduct) return;
+      modalPrice.textContent = formatKs(getCablePriceNum(activeProduct, selectedCable));
+      updateOrderLinks();
     }
 
     function goToSlide(index) {
-      if (!activeProduct) return;
+      if (!activeProduct || !activeProduct.images.length) return;
       const total = activeProduct.images.length;
-      activeSlide = (index + total) % total;
-      const slideWidth = carouselTrack.clientWidth;
-      carouselTrack.scrollTo({ left: slideWidth * activeSlide, behavior: 'smooth' });
-      updateSlideUI();
-    }
+      activeSlide = ((index % total) + total) % total;
 
-    function updateSlideUI() {
-      const dots = slideDots.querySelectorAll('span');
-      dots.forEach((d, i) => {
-        d.className = i === activeSlide
+      const slideEl = carouselTrack.children[activeSlide];
+      if (slideEl) {
+        carouselTrack.scrollTo({ left: slideEl.offsetLeft, behavior: 'smooth' });
+      }
+
+      [...slideDots.children].forEach((dot, i) => {
+        dot.className = i === activeSlide
           ? 'h-1.5 w-4 rounded-full bg-[#facc15] transition-all'
-          : 'h-1.5 w-1.5 rounded-full bg-zinc-500/70 transition-all';
+          : 'h-1.5 w-1.5 rounded-full bg-white/50 transition-all';
       });
-      const thumbs = thumbStrip.querySelectorAll('button');
-      thumbs.forEach((t, i) => {
-        t.classList.toggle('border-[#facc15]', i === activeSlide);
-        t.classList.toggle('border-zinc-800', i !== activeSlide);
+
+      [...thumbStrip.children].forEach((thumb, i) => {
+        thumb.className = i === activeSlide
+          ? 'h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-[#facc15] bg-zinc-900'
+          : 'h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 opacity-65 hover:opacity-100 transition';
       });
     }
 
-    function renderSelectors() {
-      modalColors.innerHTML = activeProduct.colors.map(c => {
-        const active = c === selectedColor;
-        return `<button type="button" onclick="selectColor('${c.replace(/'/g, "\\'")}')" class="rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
-          active ? 'bg-[#facc15] text-black' : 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'
-        }">${c}</button>`;
-      }).join('');
-
-      modalCables.innerHTML = activeProduct.cables.map(cb => {
-        const active = cb === selectedCable;
-        const hasCustomPrice = activeProduct.cablePrices && typeof activeProduct.cablePrices[cb] === 'number';
-        const priceSuffix = hasCustomPrice ? ` · ${formatKs(activeProduct.cablePrices[cb])}` : '';
-        return `<button type="button" onclick="selectCable('${cb.replace(/'/g, "\\'")}')" class="rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
-          active ? 'bg-white text-black' : 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'
-        }">${cb}${priceSuffix}</button>`;
-      }).join('');
-    }
-
-    function selectColor(color) {
-      selectedColor = color;
-      renderSelectors();
-      updateOrderLinks();
-      const idx = activeProduct.images.findIndex(src => src.toLowerCase().includes(color.toLowerCase()));
-      if (idx !== -1) goToSlide(idx);
-    }
-
-    function selectCable(cable) {
-      selectedCable = cable;
-      modalPrice.textContent = getActivePriceText();
-      renderSelectors();
-      updateOrderLinks();
-    }
-
-    function openModal(id) {
-      activeProduct = PRODUCTS.find(p => p.id === id);
-      if (!activeProduct) return;
-
-      selectedColor = activeProduct.colors[0] || 'Default';
-      selectedCable = activeProduct.cables[0] || '3.5mm Standard';
-      activeSlide = 0;
-
-      modalStatus.textContent = activeProduct.status;
-      modalStatus.className = `rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusBadgeClass(activeProduct.status)}`;
-      modalName.textContent = activeProduct.name;
-      modalModel.textContent = `Model: ${activeProduct.model}`;
-      modalPrice.textContent = getActivePriceText();
-      modalDescription.textContent = activeProduct.description || '';
-
-      const fallback = makeFallbackSvg(activeProduct.name);
-
-      carouselTrack.innerHTML = activeProduct.images.map((src, i) => `
+    function renderCarousel(product) {
+      const fallback = makeFallbackSvg(product.name);
+      carouselTrack.innerHTML = product.images.map(src => `
         <div class="h-full w-full shrink-0 snap-center bg-zinc-950">
-          <img
-            src="${src}"
-            onerror="this.onerror=null;this.src='${fallback}'"
-            alt="${activeProduct.name} photo ${i + 1}"
-            class="h-full w-full object-cover"
-          />
+          <img src="${src}" onerror="this.onerror=null;this.src='${fallback}'" alt="${product.name}" class="h-full w-full object-cover" />
         </div>
       `).join('');
 
-      slideDots.innerHTML = activeProduct.images.map(() => `<span></span>`).join('');
-
-      thumbStrip.innerHTML = activeProduct.images.map((src, i) => `
-        <button
-          type="button"
-          onclick="goToSlide(${i})"
-          class="aspect-square w-[calc(25%-6px)] min-w-[68px] shrink-0 overflow-hidden rounded-xl border-2 bg-zinc-950 transition ${i === 0 ? 'border-[#facc15]' : 'border-zinc-800'}"
-          aria-label="View photo ${i + 1}"
-        >
-          <img
-            src="${src}"
-            onerror="this.onerror=null;this.src='${fallback}'"
-            alt="${activeProduct.name} thumbnail ${i + 1}"
-            class="h-full w-full object-cover"
-          />
-        </button>
+      slideDots.innerHTML = product.images.map((_, i) => `
+        <span class="${i === 0 ? 'h-1.5 w-4 rounded-full bg-[#facc15]' : 'h-1.5 w-1.5 rounded-full bg-white/50'}"></span>
       `).join('');
 
-      modalSpecs.innerHTML = Object.entries(activeProduct.specs || {}).map(([k, v]) => `
+      thumbStrip.innerHTML = product.images.map((src, i) => `
+        <button type="button" onclick="goToSlide(${i})" class="${i === 0 ? 'h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-[#facc15] bg-zinc-900' : 'h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 opacity-65 hover:opacity-100 transition'}">
+          <img src="${src}" onerror="this.onerror=null;this.src='${fallback}'" alt="${product.name} photo ${i + 1}" class="h-full w-full object-cover" />
+        </button>
+      `).join('');
+    }
+
+    function renderSelectors(product) {
+      modalColors.innerHTML = (product.colors || []).map(color => {
+        const active = color === selectedColor;
+        return `
+          <button type="button" data-color="${color}" class="color-chip rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#facc15] text-black' : 'border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'}">
+            ${color}
+          </button>
+        `;
+      }).join('');
+
+      modalCables.innerHTML = (product.cables || []).map(cable => {
+        const active = cable === selectedCable;
+        return `
+          <button type="button" data-cable="${cable}" class="cable-chip rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#facc15] text-black' : 'border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'}">
+            ${cable}
+          </button>
+        `;
+      }).join('');
+
+      modalColors.querySelectorAll('.color-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedColor = btn.dataset.color;
+          renderSelectors(product);
+          updateOrderLinks();
+        });
+      });
+
+      modalCables.querySelectorAll('.cable-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedCable = btn.dataset.cable;
+          renderSelectors(product);
+          updateModalPrice();
+
+          if (activeProduct.cableImages && activeProduct.cableImages[selectedCable]) {
+            const targetImg = activeProduct.cableImages[selectedCable];
+            const imgIndex = activeProduct.images.indexOf(targetImg);
+            if (imgIndex !== -1) {
+              goToSlide(imgIndex);
+            }
+          }
+        });
+      });
+    }
+
+    function openModal(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      activeProduct = product;
+      selectedColor = (product.colors && product.colors[0]) || 'Default';
+      selectedCable = (product.cables && product.cables[0]) || 'Standard';
+      activeSlide = 0;
+
+      modalStatus.textContent = product.status;
+      modalStatus.className = `rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusBadgeClass(product.status)}`;
+      modalName.textContent = product.name;
+      modalModel.textContent = product.model;
+      modalDescription.textContent = product.description || '';
+
+      renderCarousel(product);
+      renderSelectors(product);
+
+      const specsEntries = Object.entries(product.specs || {});
+      modalSpecs.innerHTML = specsEntries.map(([k, v]) => `
         <div class="rounded-xl border border-zinc-800 bg-zinc-900/70 p-2.5">
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">${k}</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">${k}</div>
           <div class="mt-0.5 text-xs font-bold text-white">${v}</div>
         </div>
       `).join('');
 
-      renderSelectors();
-      updateOrderLinks();
+      updateModalPrice();
       detailModal.classList.remove('hidden');
       detailModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-
       carouselTrack.scrollLeft = 0;
-      updateSlideUI();
     }
 
     function closeModal() {
       detailModal.classList.add('hidden');
       detailModal.classList.remove('flex');
-      document.body.style.overflow = '';
+      activeProduct = null;
     }
 
-    function updateFilterButtons() {
-      filterBtns.forEach(b => {
-        const active = b.dataset.filter === currentFilter;
-        b.className = active
-          ? 'filter-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
-          : 'filter-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
-      });
-    }
-
-    function updateSortButtons() {
-      sortBtns.forEach(b => {
-        const active = b.dataset.sort === currentSort;
-        b.className = active
-          ? 'sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-white text-black'
-          : 'sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
-      });
-    }
-
-    // Events
+    // Event listeners
     closeModalBtn.addEventListener('click', closeModal);
-    detailModal.addEventListener('click', e => {
+    detailModal.addEventListener('click', (e) => {
       if (e.target === detailModal) closeModal();
     });
 
     prevSlideBtn.addEventListener('click', () => goToSlide(activeSlide - 1));
     nextSlideBtn.addEventListener('click', () => goToSlide(activeSlide + 1));
 
-    carouselTrack.addEventListener('scroll', () => {
-      if (!activeProduct) return;
-      const w = carouselTrack.clientWidth || 1;
-      const idx = Math.round(carouselTrack.scrollLeft / w);
-      if (idx !== activeSlide && idx >= 0 && idx < activeProduct.images.length) {
-        activeSlide = idx;
-        updateSlideUI();
-      }
-    });
-
     copyOrderBtn.addEventListener('click', async () => {
+      const text = buildOrderText();
+      if (!text) return;
       try {
-        await navigator.clipboard.writeText(buildOrderMessage());
+        await navigator.clipboard.writeText(text);
+        showToast('Order text copied!');
       } catch {
-        const ta = document.createElement('textarea');
-        ta.value = buildOrderMessage();
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
+        showToast('Copy unavailable');
       }
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 1800);
     });
 
-    searchInput.addEventListener('input', () => {
-      searchQuery = searchInput.value;
-      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery.trim());
       renderProducts();
     });
 
@@ -984,24 +662,33 @@
       searchQuery = '';
       clearSearchBtn.classList.add('hidden');
       renderProducts();
-      searchInput.focus();
     });
 
     resetSearchBtn.addEventListener('click', () => {
       searchInput.value = '';
       searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
       currentFilter = 'all';
       currentSort = 'none';
-      clearSearchBtn.classList.add('hidden');
-      updateFilterButtons();
-      updateSortButtons();
+      filterBtns.forEach(b => {
+        b.className = b.dataset.filter === 'all'
+          ? 'filter-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
+          : 'filter-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+      });
+      sortBtns.forEach(b => {
+        b.className = 'sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+      });
       renderProducts();
     });
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         currentFilter = btn.dataset.filter;
-        updateFilterButtons();
+        filterBtns.forEach(b => {
+          b.className = b === btn
+            ? 'filter-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
+            : 'filter-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+        });
         renderProducts();
       });
     });
@@ -1009,44 +696,42 @@
     sortBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         currentSort = currentSort === btn.dataset.sort ? 'none' : btn.dataset.sort;
-        updateSortButtons();
+        sortBtns.forEach(b => {
+          const active = currentSort === b.dataset.sort;
+          b.className = active
+            ? 'sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
+            : 'sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+        });
         renderProducts();
       });
     });
 
-    // Live POS Sync from Google Sheets
-    async function syncFromPOS() {
-      if (!SHOP_API_URL || SHOP_API_URL.includes('YOUR_EXEC_URL')) return;
+    // Optional live Google Sheets sync
+    async function syncShopData() {
+      if (!SHOP_API_URL) return;
       try {
         const res = await fetch(SHOP_API_URL);
+        if (!res.ok) throw new Error('Network error');
         const data = await res.json();
-        if (!data.ok || !Array.isArray(data.items)) return;
-
-        data.items.forEach(row => {
-          const item = PRODUCTS.find(p =>
-            (row.id && p.id.toLowerCase() === row.id.toLowerCase()) ||
-            (row.name && p.name.toLowerCase() === row.name.toLowerCase())
-          );
-          if (item) {
-            if (row.priceNum > 0 && !item.cablePrices) {
-              item.priceNum = row.priceNum;
-              item.price = row.priceNum.toLocaleString() + ' Ks';
-            }
-            item.status = row.status; // 'IN STOCK' or 'OUT OF STOCK'
+        const rows = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+        rows.forEach(row => {
+          const prod = PRODUCTS.find(p => p.id === row.id);
+          if (!prod) return;
+          if (typeof row.priceNum === 'number' && row.priceNum > 0) {
+            prod.priceNum = row.priceNum;
+            prod.price = formatKs(row.priceNum);
           }
+          if (row.status) prod.status = String(row.status).toUpperCase();
         });
-
         syncDot.className = 'h-1.5 w-1.5 rounded-full bg-emerald-400';
-        syncDot.title = 'Synced with POS';
         renderProducts();
-      } catch (err) {
-        console.warn('Could not sync live prices from POS:', err);
+      } catch {
+        syncDot.className = 'h-1.5 w-1.5 rounded-full bg-zinc-600';
       }
     }
 
-    // Init
     renderProducts();
-    syncFromPOS();
+    syncShopData();
   </script>
 </body>
 </html>
