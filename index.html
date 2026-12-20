@@ -85,13 +85,13 @@
       </div>
     </section>
 
-    <!-- Search & Sort Controls -->
+    <!-- Search, Category Filter & Sort Controls -->
     <section class="mb-3 space-y-2.5">
       <div class="relative">
         <input
           id="searchInput"
           type="text"
-          placeholder="Search IEM name, model, driver, or specs..."
+          placeholder="Search IEM, DAC, model, driver, or specs..."
           class="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 py-2.5 pl-9 pr-9 text-xs sm:text-sm text-white placeholder-zinc-500 outline-none focus:border-[#facc15]"
         />
         <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -110,9 +110,20 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-          <button data-sort="featured" class="sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black">
-            Featured
+          <!-- Category Filters -->
+          <button data-filter="all" class="filter-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black">
+            All
           </button>
+          <button data-filter="type-c" class="filter-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition">
+            Type-C
+          </button>
+          <button data-filter="dac" class="filter-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition">
+            DAC
+          </button>
+
+          <span class="mx-0.5 h-4 w-px shrink-0 bg-zinc-800"></span>
+
+          <!-- Price Sort -->
           <button data-sort="low" class="sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition">
             Price: Low → High
           </button>
@@ -120,9 +131,10 @@
             Price: High → Low
           </button>
         </div>
+
         <div class="flex items-center gap-2 text-[11px] text-zinc-400">
           <span id="syncDot" class="h-1.5 w-1.5 rounded-full bg-zinc-600" title="Price sync status"></span>
-          <span id="resultCount">4 IEMs</span>
+          <span id="resultCount">0 Items</span>
         </div>
       </div>
     </section>
@@ -132,10 +144,10 @@
 
     <!-- Empty Search State -->
     <div id="emptyState" class="hidden rounded-2xl border border-zinc-800 bg-zinc-900/50 py-12 text-center">
-      <p class="text-sm font-bold text-white">No IEMs match your search</p>
+      <p class="text-sm font-bold text-white">No items match your search</p>
       <p class="mt-1 text-xs text-zinc-400">Try a different model name or clear the filter.</p>
       <button id="resetSearchBtn" type="button" class="mt-4 rounded-xl bg-[#facc15] px-4 py-2 text-xs font-black text-black">
-        Reset Search
+        Reset Filter
       </button>
     </div>
 
@@ -238,23 +250,22 @@
   <script>
     // =========================================================
     // 1. GOOGLE SHEETS LIVE PRICE & STATUS SYNC
-    // Replace YOUR_EXEC_URL with your Google Apps Script Web App URL
-    // Only updates price & IN STOCK / OUT OF STOCK (never shows stock count)
     // =========================================================
-
-const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864EAT4AE1DjlM_zRvSXcpZX6rQ0ZuX0DC3POVbFJEm_xWVy8TkQz/exec?action=shop'; 
- 
-  const TELEGRAM_USER = 'iphonecovermm';
+    const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864EAT4AE1DjlM_zRvSXcpZX6rQ0ZuX0DC3POVbFJEm_xWVy8TkQz/exec?action=shop';
+    const TELEGRAM_USER = 'iphonecovermm';
 
     // =========================================================
-    // 2. PRODUCT CATALOG (Edit items, photos/, prices, specs here)
-    // Put photos inside: photos/<item-folder>/<filename>.jpg
+    // 2. PRODUCT CATALOG
+    // TIP: For items with different prices per cable (e.g. 3.5mm vs Type-C),
+    // add `cablePrices: { '3.5mm With Mic': 48000, 'Type-C With Mic': 55000 }`
+    // For DAC items, add `category: 'DAC'`
     // =========================================================
     const PRODUCTS = [
       {
         id: 'qkz-ak6-pro',
         name: 'QKZ AK6 Pro',
         model: 'AK6 Pro',
+        category: 'IEM',
         price: '35,000 Ks',
         priceNum: 35000,
         status: 'IN STOCK',
@@ -267,8 +278,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
           'photos/qkz-ak6-pro/black.jpg',
           'photos/qkz-ak6-pro/white.jpg',
           'photos/qkz-ak6-pro/green.jpg',
-          'photos/qkz-ak6-pro/purple.jpg',
-          
+          'photos/qkz-ak6-pro/purple.jpg'
         ],
         specs: {
           Driver: '11mm Dynamic Driver',
@@ -283,6 +293,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
         id: 'kz-edx-lite',
         name: 'KZ EDX Lite',
         model: 'EDX Lite',
+        category: 'IEM',
         price: '37,000 Ks',
         priceNum: 37000,
         status: 'IN STOCK',
@@ -295,9 +306,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
           'photos/kz-edx-lite/Img3.jpg',
           'photos/kz-edx-lite/Img4.jpg',
           'photos/kz-edx-lite/clear.jpg',
-          'photos/kz-edx-lite/transparent grey.jpg',
-
-
+          'photos/kz-edx-lite/transparent grey.jpg'
         ],
         specs: {
           Driver: '10mm Super-Linear DD',
@@ -312,6 +321,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
         id: 'qkz-zxt',
         name: 'QKZ ZXT',
         model: 'ZXT',
+        category: 'IEM',
         price: '45,000 Ks',
         priceNum: 45000,
         status: 'IN STOCK',
@@ -338,12 +348,17 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
         id: 'kz-edx-pro',
         name: 'KZ EDX Pro',
         model: 'EDX Pro',
+        category: 'IEM',
         price: '48,000 Ks',
         priceNum: 48000,
         status: 'IN STOCK',
         description: 'Dual magnetic circuit dynamic driver delivering deeper sub-bass and crisp detail.',
-        colors: ['Black','Transparent'],
-        cables: ['3.5mm With Mic'],
+        colors: ['Black', 'Transparent'],
+        cables: ['3.5mm With Mic', 'Type-C With Mic'],
+        cablePrices: {
+          '3.5mm With Mic': 48000,
+          'Type-C With Mic': 55000 // Update with your actual Type-C price
+        },
         images: [
           'photos/kz-edx-pro/img1.jpg',
           'photos/kz-edx-pro/img2.jpg',
@@ -360,168 +375,214 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
           Cable: '1.25m OFC Flat'
         }
       },
-      
-
-      
-   {
-    id: 'qkz-enzo-pro',
-    name: 'QKZ Enzo Pro',
-    model: 'Enzo Pro',
-    price: '40,000 Ks',
-    priceNum: 40000,
-    status: 'IN STOCK',
-    description: 'Balanced dynamic driver IEM delivering clear vocals, natural instrument separation, and smooth, fatigue-free treble.',
-    colors: ['Black', 'Transparent', 'Purple', 'Grey'],
-    cables: ['3.5mm With Mic'],
-    images: [
-      'photos/qkz-enzo-pro/img1.jpg',
-      'photos/qkz-enzo-pro/img2.jpg',
-      'photos/qkz-enzo-pro/black.jpg',
-      'photos/qkz-enzo-pro/transparent.jpg',
-      'photos/qkz-enzo-pro/purple.jpg',
-      'photos/qkz-enzo-pro/grey.jpg'
-    ],
-    specs: {
-      Driver: '11mm Dynamic Driver',
-      Impedance: '16Ω',
-      Sensitivity: '105dB',
-      Frequency: '20Hz – 40,000Hz',
-      Connector: '0.75mm 2-Pin',
-      Cable: '1.2m Detachable'
-    }
-  },
-  {
-    id: 'kz-edx-pro-2',
-    name: 'KZ EDX Pro 2',
-    model: 'EDX Pro 2',
-    price: '75,000 Ks',
-    priceNum: 75000,
-    status: 'IN STOCK',
-    description: 'Upgraded dual-magnetic dynamic driver IEM offering energetic sound, clean vocals, and a detachable 2-pin cable.',
-    colors: ['Black'],
-    cables: ['3.5mm With Mic'],
-    images: [
-      'photos/kz-edx-pro2/img1.jpg',
-      'photos/kz-edx-pro2/img2.jpg',
-      'photos/kz-edx-pro2/img3.jpg',
-      'photos/kz-edx-pro2/img4.jpg',
-      'photos/kz-edx-pro2/black.jpg'
-    ],
-    specs: {
-      Driver: '10mm Super-Linear Dynamic Driver',
-      Impedance: '24Ω',
-      Sensitivity: '107dB',
-      Frequency: '10Hz – 20,000Hz',
-      Connector: '0.75mm 2-Pin',
-      Cable: '1.2m Detachable'
-    }
-  },
-  {
-    id: 'kz-zsn-pro',
-    name: 'KZ ZSN PRO',
-    model: 'ZSN Pro',
-    price: '0 Ks', // Update price
-    priceNum: 0,
-    status: 'IN STOCK',
-    description: 'Hybrid 1BA + 1DD driver IEM with a zinc-alloy faceplate, crisp highs, and strong detail retrieval for music and gaming.',
-    colors: ['Blue', 'Purple', 'Grey'],
-    cables: ['3.5mm With Mic'],
-    images: [
-      'photos/kz-zsn-pro/img1.jpg',
-      'photos/kz-zsn-pro/img2.jpg',
-      'photos/kz-zsn-pro/img3.jpg',
-      'photos/kz-zsn-pro/blue.jpg',
-      'photos/kz-zsn-pro/purple.jpg',
-      'photos/kz-zsn-pro/grey.jpg'
-    ],
-    specs: {
-      Driver: '10mm Dynamic + 1 Balanced Armature',
-      Impedance: '24Ω',
-      Sensitivity: '112dB',
-      Frequency: '7Hz – 40,000Hz',
-      Connector: '0.75mm 2-Pin',
-      Cable: '1.25m Detachable'
-    }
-  },
-  {
-    id: 'cca-cra-pro',
-    name: 'CCA CRA Pro',
-    model: 'CRA Pro',
-    price: '80,000 Ks',
-    priceNum: 80000,
-    status: 'IN STOCK',
-    description: 'High-sensitivity dynamic driver IEM featuring deep sub-bass extension, airy treble, and a lightweight ergonomic shell.',
-    colors: ['Black', 'White'],
-    cables: ['3.5mm With Mic'],
-    images: [
-      'photos/cca-cra-pro/img1.jpg',
-      'photos/cca-cra-pro/img2.jpg',
-      'photos/cca-cra-pro/img3.jpg',
-      'photos/cca-cra-pro/black.jpg',
-      'photos/cca-cra-pro/white.jpg'
-    ],
-    specs: {
-      Driver: 'DLC Diaphragm Dynamic Driver',
-      Impedance: '23Ω',
-      Sensitivity: '110dB',
-      Frequency: '20Hz – 40,000Hz',
-      Connector: '0.75mm 2-Pin',
-      Cable: '1.25m Silver-Plated Detachable'
-    }
-  },
-  {
-    id: 'kz-gale-gaming',
-    name: 'KZ Gale Gaming',
-    model: 'Gale Gaming',
-    price: '75,000 Ks',
-    priceNum: 75000,
-    status: 'IN STOCK',
-    description: 'Gaming-tuned dynamic driver IEM with accurate spatial imaging for clear footsteps, low latency, and crisp voice chat.',
-    colors: ['Black', 'White'],
-    cables: ['3.5mm With Mic'],
-    images: [
-      'photos/kz-gale/img1.jpg',
-      'photos/kz-gale/img2.jpg',
-      'photos/kz-gale/img3.jpg',
-      'photos/kz-gale/img4.jpg',
-      'photos/kz-gale/black.jpg',
-      'photos/kz-gale/white.jpg'
-    ],
-    specs: {
-      Driver: 'Super-Linear Dynamic Driver',
-      Impedance: '24Ω',
-      Sensitivity: '107dB',
-      Frequency: '10Hz – 20,000Hz',
-      Connector: '0.75mm 2-Pin',
-      Cable: '1.2m Dual-Mic Silver-Plated'
-    }
-  },
-  {
-    id: 'nd-venus',
-    name: 'ND Venus',
-    model: 'Venus',
-    price: '0 Ks', // Update price
-    priceNum: 0,
-    status: 'IN STOCK',
-    description: 'Well-balanced dynamic driver IEM tuned for smooth vocals, rich mids, and comfortable long listening sessions.',
-    colors: ['Black'],
-    cables: ['Type-C With Mic'],
-    images: [
-      'photos/nd-venus/img1.jpg',
-      'photos/nd-venus/img2.jpg',
-      'photos/nd-venus/img3.jpg',
-      'photos/nd-venus/img4.jpg',
-      'photos/nd-venus/black.jpg',
-    ],
-    specs: {
-      Driver: 'Dynamic Driver',
-      Impedance: '26Ω',
-      Sensitivity: '105dB',
-      Frequency: '20Hz – 40,000Hz',
-      Connector: '0.75mm QDC 2-Pin',
-      Cable: '1.2m 4-Core Detachable'
-    }
-  },
+      {
+        id: 'qkz-enzo-pro',
+        name: 'QKZ Enzo Pro',
+        model: 'Enzo Pro',
+        category: 'IEM',
+        price: '40,000 Ks',
+        priceNum: 40000,
+        status: 'IN STOCK',
+        description: 'Balanced dynamic driver IEM delivering clear vocals, natural instrument separation, and smooth, fatigue-free treble.',
+        colors: ['Black', 'Transparent', 'Purple', 'Grey'],
+        cables: ['3.5mm With Mic'],
+        images: [
+          'photos/qkz-enzo-pro/img1.jpg',
+          'photos/qkz-enzo-pro/img2.jpg',
+          'photos/qkz-enzo-pro/black.jpg',
+          'photos/qkz-enzo-pro/transparent.jpg',
+          'photos/qkz-enzo-pro/purple.jpg',
+          'photos/qkz-enzo-pro/grey.jpg'
+        ],
+        specs: {
+          Driver: '11mm Dynamic Driver',
+          Impedance: '16Ω',
+          Sensitivity: '105dB',
+          Frequency: '20Hz – 40,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.2m Detachable'
+        }
+      },
+      {
+        id: 'kz-edx-pro-2',
+        name: 'KZ EDX Pro 2',
+        model: 'EDX Pro 2',
+        category: 'IEM',
+        price: '75,000 Ks',
+        priceNum: 75000,
+        status: 'IN STOCK',
+        description: 'Upgraded dual-magnetic dynamic driver IEM offering energetic sound, clean vocals, and a detachable 2-pin cable.',
+        colors: ['Black'],
+        cables: ['3.5mm With Mic'],
+        images: [
+          'photos/kz-edx-pro2/img1.jpg',
+          'photos/kz-edx-pro2/img2.jpg',
+          'photos/kz-edx-pro2/img3.jpg',
+          'photos/kz-edx-pro2/img4.jpg',
+          'photos/kz-edx-pro2/black.jpg'
+        ],
+        specs: {
+          Driver: '10mm Super-Linear Dynamic Driver',
+          Impedance: '24Ω',
+          Sensitivity: '107dB',
+          Frequency: '10Hz – 20,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.2m Detachable'
+        }
+      },
+      {
+        id: 'kz-zsn-pro',
+        name: 'KZ ZSN PRO',
+        model: 'ZSN Pro',
+        category: 'IEM',
+        price: '0 Ks', // Update price
+        priceNum: 0,
+        status: 'IN STOCK',
+        description: 'Hybrid 1BA + 1DD driver IEM with a zinc-alloy faceplate, crisp highs, and strong detail retrieval for music and gaming.',
+        colors: ['Blue', 'Purple', 'Grey'],
+        cables: ['3.5mm With Mic'],
+        images: [
+          'photos/kz-zsn-pro/img1.jpg',
+          'photos/kz-zsn-pro/img2.jpg',
+          'photos/kz-zsn-pro/img3.jpg',
+          'photos/kz-zsn-pro/blue.jpg',
+          'photos/kz-zsn-pro/purple.jpg',
+          'photos/kz-zsn-pro/grey.jpg'
+        ],
+        specs: {
+          Driver: '10mm Dynamic + 1 Balanced Armature',
+          Impedance: '24Ω',
+          Sensitivity: '112dB',
+          Frequency: '7Hz – 40,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.25m Detachable'
+        }
+      },
+      {
+        id: 'cca-cra-pro',
+        name: 'CCA CRA Pro',
+        model: 'CRA Pro',
+        category: 'IEM',
+        price: '80,000 Ks',
+        priceNum: 80000,
+        status: 'IN STOCK',
+        description: 'High-sensitivity dynamic driver IEM featuring deep sub-bass extension, airy treble, and a lightweight ergonomic shell.',
+        colors: ['Black', 'White'],
+        cables: ['3.5mm With Mic'],
+        images: [
+          'photos/cca-cra-pro/img1.jpg',
+          'photos/cca-cra-pro/img2.jpg',
+          'photos/cca-cra-pro/img3.jpg',
+          'photos/cca-cra-pro/black.jpg',
+          'photos/cca-cra-pro/white.jpg'
+        ],
+        specs: {
+          Driver: 'DLC Diaphragm Dynamic Driver',
+          Impedance: '23Ω',
+          Sensitivity: '110dB',
+          Frequency: '20Hz – 40,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.25m Silver-Plated Detachable'
+        }
+      },
+      {
+        id: 'kz-gale-gaming',
+        name: 'KZ Gale Gaming',
+        model: 'Gale Gaming',
+        category: 'IEM',
+        price: '75,000 Ks',
+        priceNum: 75000,
+        status: 'IN STOCK',
+        description: 'Gaming-tuned dynamic driver IEM with accurate spatial imaging for clear footsteps, low latency, and crisp voice chat.',
+        colors: ['Black', 'White'],
+        cables: ['3.5mm With Mic'],
+        images: [
+          'photos/kz-gale/img1.jpg',
+          'photos/kz-gale/img2.jpg',
+          'photos/kz-gale/img3.jpg',
+          'photos/kz-gale/img4.jpg',
+          'photos/kz-gale/black.jpg',
+          'photos/kz-gale/white.jpg'
+        ],
+        specs: {
+          Driver: 'Super-Linear Dynamic Driver',
+          Impedance: '24Ω',
+          Sensitivity: '107dB',
+          Frequency: '10Hz – 20,000Hz',
+          Connector: '0.75mm 2-Pin',
+          Cable: '1.2m Dual-Mic Silver-Plated'
+        }
+      },
+      {
+        id: 'nd-venus',
+        name: 'ND Venus',
+        model: 'Venus',
+        category: 'IEM',
+        price: '0 Ks', // Update price
+        priceNum: 0,
+        status: 'IN STOCK',
+        description: 'Well-balanced dynamic driver IEM tuned for smooth vocals, rich mids, and comfortable long listening sessions.',
+        colors: ['Black'],
+        cables: ['Type-C With Mic'],
+        images: [
+          'photos/nd-venus/img1.jpg',
+          'photos/nd-venus/img2.jpg',
+          'photos/nd-venus/img3.jpg',
+          'photos/nd-venus/img4.jpg',
+          'photos/nd-venus/black.jpg'
+        ],
+        specs: {
+          Driver: 'Dynamic Driver',
+          Impedance: '26Ω',
+          Sensitivity: '105dB',
+          Frequency: '20Hz – 40,000Hz',
+          Connector: '0.75mm QDC 2-Pin',
+          Cable: '1.2m 4-Core Detachable'
+        }
+      },
+      // Example DAC items — update prices & photo paths as needed
+      {
+        id: 'jcally-jm07l',
+        name: 'JCALLY JM07L',
+        model: 'JM07L',
+        category: 'DAC',
+        price: '0 Ks', // Update price
+        priceNum: 0,
+        status: 'IN STOCK',
+        description: 'Compact Lightning to 3.5mm Hi-Fi DAC adapter dongle for clear audio output on iPhone and iPad.',
+        colors: ['Silver'],
+        cables: ['Lightning to 3.5mm'],
+        images: [
+          'photos/jcally-jm07l/img1.jpg'
+        ],
+        specs: {
+          Type: 'DAC Adapter Dongle',
+          Input: 'Lightning',
+          Output: '3.5mm Audio Jack',
+          Support: 'Inline Mic & Controls'
+        }
+      },
+      {
+        id: 'jcally-jm08l',
+        name: 'JCALLY JM08L',
+        model: 'JM08L',
+        category: 'DAC',
+        price: '0 Ks', // Update price
+        priceNum: 0,
+        status: 'IN STOCK',
+        description: 'Portable Lightning to 3.5mm DAC adapter with braided cable and clean signal amplification.',
+        colors: ['Silver'],
+        cables: ['Lightning to 3.5mm'],
+        images: [
+          'photos/jcally-jm08l/img1.jpg'
+        ],
+        specs: {
+          Type: 'DAC Adapter Dongle',
+          Input: 'Lightning',
+          Output: '3.5mm Audio Jack',
+          Support: 'Inline Mic & Controls'
+        }
+      }
     ];
 
     // Fallback SVG generator if local photo file is not uploaded yet
@@ -547,8 +608,42 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
+    // Price helpers (supports per-cable pricing)
+    function formatKs(num) {
+      return Number(num || 0).toLocaleString() + ' Ks';
+    }
+
+    function getCablePriceNum(product, cable) {
+      if (product && product.cablePrices && typeof product.cablePrices[cable] === 'number') {
+        return product.cablePrices[cable];
+      }
+      return product ? (product.priceNum || 0) : 0;
+    }
+
+    function getMinPriceNum(product) {
+      if (product && product.cablePrices) {
+        const vals = Object.values(product.cablePrices).filter(v => typeof v === 'number');
+        if (vals.length) return Math.min(...vals);
+      }
+      return product ? (product.priceNum || 0) : 0;
+    }
+
+    function getCardPriceLabel(product) {
+      if (product && product.cablePrices) {
+        const vals = Object.values(product.cablePrices).filter(v => typeof v === 'number');
+        if (vals.length) {
+          const min = Math.min(...vals);
+          const max = Math.max(...vals);
+          if (min !== max) return `From ${formatKs(min)}`;
+          return formatKs(min);
+        }
+      }
+      return product.price;
+    }
+
     // State
-    let currentSort = 'featured';
+    let currentFilter = 'all'; // 'all' | 'type-c' | 'dac'
+    let currentSort = 'none';  // 'none' | 'low' | 'high'
     let searchQuery = '';
     let activeProduct = null;
     let selectedColor = '';
@@ -562,6 +657,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
     const searchInput = document.getElementById('searchInput');
     const clearSearchBtn = document.getElementById('clearSearchBtn');
     const resetSearchBtn = document.getElementById('resetSearchBtn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
     const sortBtns = document.querySelectorAll('.sort-btn');
     const syncDot = document.getElementById('syncDot');
 
@@ -590,30 +686,44 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
         : 'bg-zinc-800 text-zinc-300 border border-zinc-600';
     }
 
+    function isTypeCProduct(p) {
+      return Array.isArray(p.cables) && p.cables.some(c => c.toLowerCase().includes('type-c') || c.toLowerCase().includes('usb-c'));
+    }
+
+    function isDacProduct(p) {
+      return (p.category || '').toUpperCase() === 'DAC' || p.name.toLowerCase().includes('dac');
+    }
+
     function getFilteredProducts() {
       const q = searchQuery.trim().toLowerCase();
       let list = PRODUCTS.filter(p => {
+        if (currentFilter === 'type-c' && !isTypeCProduct(p)) return false;
+        if (currentFilter === 'dac' && !isDacProduct(p)) return false;
+
         if (!q) return true;
         const specText = Object.values(p.specs || {}).join(' ').toLowerCase();
+        const cableText = (p.cables || []).join(' ').toLowerCase();
         return (
           p.name.toLowerCase().includes(q) ||
           p.model.toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q) ||
           (p.description || '').toLowerCase().includes(q) ||
+          cableText.includes(q) ||
           specText.includes(q)
         );
       });
 
       if (currentSort === 'low') {
-        list = [...list].sort((a, b) => a.priceNum - b.priceNum);
+        list = [...list].sort((a, b) => getMinPriceNum(a) - getMinPriceNum(b));
       } else if (currentSort === 'high') {
-        list = [...list].sort((a, b) => b.priceNum - a.priceNum);
+        list = [...list].sort((a, b) => getMinPriceNum(b) - getMinPriceNum(a));
       }
       return list;
     }
 
     function renderProducts() {
       const items = getFilteredProducts();
-      resultCount.textContent = `${items.length} ${items.length === 1 ? 'IEM' : 'IEMs'}`;
+      resultCount.textContent = `${items.length} ${items.length === 1 ? 'Item' : 'Items'}`;
 
       if (!items.length) {
         productGrid.innerHTML = '';
@@ -643,7 +753,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
             </div>
             <div class="bg-zinc-950/95 border-t border-zinc-800 p-2 sm:p-2.5">
               <h3 class="truncate text-xs sm:text-sm font-black text-white leading-tight">${p.name}</h3>
-              <div class="mt-0.5 text-xs sm:text-sm font-black text-[#facc15]">${p.price}</div>
+              <div class="mt-0.5 text-xs sm:text-sm font-black text-[#facc15]">${getCardPriceLabel(p)}</div>
               <div class="mt-1.5 grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
@@ -666,10 +776,16 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
       }).join('');
     }
 
+    function getActivePriceText() {
+      if (!activeProduct) return '';
+      const num = getCablePriceNum(activeProduct, selectedCable);
+      return formatKs(num);
+    }
+
     function buildOrderMessage() {
       if (!activeProduct) return '';
       const actionText = activeProduct.status === 'IN STOCK' ? 'Order' : 'Inquiry';
-      return `${actionText} - IEM CORNER\nModel: ${activeProduct.name}\nColor: ${selectedColor}\nCable: ${selectedCable}\nPrice: ${activeProduct.price}`;
+      return `${actionText} - IEM CORNER\nModel: ${activeProduct.name}\nColor: ${selectedColor}\nCable: ${selectedCable}\nPrice: ${getActivePriceText()}`;
     }
 
     function updateOrderLinks() {
@@ -712,9 +828,11 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
 
       modalCables.innerHTML = activeProduct.cables.map(cb => {
         const active = cb === selectedCable;
+        const hasCustomPrice = activeProduct.cablePrices && typeof activeProduct.cablePrices[cb] === 'number';
+        const priceSuffix = hasCustomPrice ? ` · ${formatKs(activeProduct.cablePrices[cb])}` : '';
         return `<button type="button" onclick="selectCable('${cb.replace(/'/g, "\\'")}')" class="rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
           active ? 'bg-white text-black' : 'border border-zinc-700 bg-zinc-900 text-zinc-200 hover:border-zinc-500'
-        }">${cb}</button>`;
+        }">${cb}${priceSuffix}</button>`;
       }).join('');
     }
 
@@ -722,13 +840,13 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
       selectedColor = color;
       renderSelectors();
       updateOrderLinks();
-      // Jump to matching color photo if filename includes color name
       const idx = activeProduct.images.findIndex(src => src.toLowerCase().includes(color.toLowerCase()));
       if (idx !== -1) goToSlide(idx);
     }
 
     function selectCable(cable) {
       selectedCable = cable;
+      modalPrice.textContent = getActivePriceText();
       renderSelectors();
       updateOrderLinks();
     }
@@ -745,7 +863,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
       modalStatus.className = `rounded-full px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider ${statusBadgeClass(activeProduct.status)}`;
       modalName.textContent = activeProduct.name;
       modalModel.textContent = `Model: ${activeProduct.model}`;
-      modalPrice.textContent = activeProduct.price;
+      modalPrice.textContent = getActivePriceText();
       modalDescription.textContent = activeProduct.description || '';
 
       const fallback = makeFallbackSvg(activeProduct.name);
@@ -802,6 +920,24 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
       document.body.style.overflow = '';
     }
 
+    function updateFilterButtons() {
+      filterBtns.forEach(b => {
+        const active = b.dataset.filter === currentFilter;
+        b.className = active
+          ? 'filter-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
+          : 'filter-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+      });
+    }
+
+    function updateSortButtons() {
+      sortBtns.forEach(b => {
+        const active = b.dataset.sort === currentSort;
+        b.className = active
+          ? 'sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-white text-black'
+          : 'sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
+      });
+    }
+
     // Events
     closeModalBtn.addEventListener('click', closeModal);
     detailModal.addEventListener('click', e => {
@@ -853,19 +989,26 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
     resetSearchBtn.addEventListener('click', () => {
       searchInput.value = '';
       searchQuery = '';
+      currentFilter = 'all';
+      currentSort = 'none';
       clearSearchBtn.classList.add('hidden');
+      updateFilterButtons();
+      updateSortButtons();
       renderProducts();
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        updateFilterButtons();
+        renderProducts();
+      });
     });
 
     sortBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        currentSort = btn.dataset.sort;
-        sortBtns.forEach(b => {
-          const active = b.dataset.sort === currentSort;
-          b.className = active
-            ? 'sort-btn whitespace-nowrap rounded-full px-3 py-1.5 text-[11px] font-bold transition bg-[#facc15] text-black'
-            : 'sort-btn whitespace-nowrap rounded-full border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-[11px] font-bold text-zinc-300 hover:border-zinc-700 transition';
-        });
+        currentSort = currentSort === btn.dataset.sort ? 'none' : btn.dataset.sort;
+        updateSortButtons();
         renderProducts();
       });
     });
@@ -884,7 +1027,7 @@ const SHOP_API_URL = 'https://script.google.com/macros/s/AKfycbySJ-CYNqI1AXw864E
             (row.name && p.name.toLowerCase() === row.name.toLowerCase())
           );
           if (item) {
-            if (row.priceNum > 0) {
+            if (row.priceNum > 0 && !item.cablePrices) {
               item.priceNum = row.priceNum;
               item.price = row.priceNum.toLocaleString() + ' Ks';
             }
