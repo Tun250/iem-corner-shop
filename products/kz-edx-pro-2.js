@@ -13,6 +13,10 @@ window.PRODUCTS.push({
     '3.5mm With Mic': 75000,
     'Type-C With Mic': 85000
   },
+  cableImages: {
+    '3.5mm With Mic': 'photos/kz-edx-pro2/black.jpg',
+     'Type-C With Mic': 'photos/kz-edx-pro2/tc.jpg',
+  },
   images: [
     'photos/kz-edx-pro2/img1.jpg',
     'photos/kz-edx-pro2/img2.jpg',
