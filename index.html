@@ -261,12 +261,11 @@
   <script src="products/nd-venus.js"></script>
 
   <script src="products/jcally-jm12.js"></script>
-   <script src="products/jcally-jm6.js"></script>
-   <script src="products/jcally-jm08l.js"></script>
+  <script src="products/jcally-jm6.js"></script>
+  <script src="products/jcally-jm08l.js"></script>
   <script src="products/jcally-jm07l.js"></script>
   <script src="products/essager-dac.js"></script>
-   <script src="products/essager-dac-lshape.js"></script>
-  
+  <script src="products/essager-dac-lshape.js"></script>
 
   <script>
     // =========================================================
@@ -585,35 +584,73 @@
       }
     }
 
+    // Per-variant stock helpers
+    function isColorInStock(product, color) {
+      if (!product || !Array.isArray(product.liveVariants) || !product.liveVariants.length) {
+        return product.status !== 'OUT OF STOCK';
+      }
+      return product.liveVariants.some(
+        v => v.color.toLowerCase() === color.toLowerCase() && v.status === 'IN STOCK'
+      );
+    }
+
+    function isVariantInStock(product, color, cable) {
+      if (!product || !Array.isArray(product.liveVariants) || !product.liveVariants.length) {
+        return product.status !== 'OUT OF STOCK';
+      }
+      const match = product.liveVariants.find(
+        v => v.color.toLowerCase() === color.toLowerCase() &&
+             v.cable.toLowerCase() === cable.toLowerCase()
+      );
+      return match ? match.status === 'IN STOCK' : false;
+    }
+
     function renderSelectors(product) {
       modalColors.innerHTML = (product.colors || []).map(color => {
-        const active = color === selectedColor;
+        const inStock = isColorInStock(product, color);
+        const active = color === selectedColor && inStock;
+        const cls = !inStock
+          ? 'color-chip rounded-xl px-3 py-1.5 text-xs font-bold border border-zinc-800/60 bg-zinc-950 text-zinc-600 line-through cursor-not-allowed opacity-60'
+          : active
+            ? 'color-chip rounded-xl px-3 py-1.5 text-xs font-bold transition bg-[#facc15] text-black'
+            : 'color-chip rounded-xl px-3 py-1.5 text-xs font-bold transition border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600';
         return `
-          <button type="button" data-color="${color}" class="color-chip rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#facc15] text-black' : 'border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'}">
+          <button type="button" data-color="${color}" class="${cls}" ${!inStock ? 'disabled' : ''}>
             ${color}
           </button>
         `;
       }).join('');
 
       modalCables.innerHTML = (product.cables || []).map(cable => {
-        const active = cable === selectedCable;
+        const inStock = isVariantInStock(product, selectedColor, cable);
+        const active = cable === selectedCable && inStock;
+        const cls = !inStock
+          ? 'cable-chip rounded-xl px-3 py-1.5 text-xs font-bold border border-zinc-800/60 bg-zinc-950 text-zinc-600 line-through cursor-not-allowed opacity-60'
+          : active
+            ? 'cable-chip rounded-xl px-3 py-1.5 text-xs font-bold transition bg-[#facc15] text-black'
+            : 'cable-chip rounded-xl px-3 py-1.5 text-xs font-bold transition border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600';
         return `
-          <button type="button" data-cable="${cable}" class="cable-chip rounded-xl px-3 py-1.5 text-xs font-bold transition ${active ? 'bg-[#facc15] text-black' : 'border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600'}">
+          <button type="button" data-cable="${cable}" class="${cls}" ${!inStock ? 'disabled' : ''}>
             ${cable}
           </button>
         `;
       }).join('');
 
-      modalColors.querySelectorAll('.color-chip').forEach(btn => {
+      modalColors.querySelectorAll('.color-chip:not([disabled])').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedColor = btn.dataset.color;
+          // If current cable is out of stock for the newly picked color, jump to first in-stock cable
+          if (!isVariantInStock(product, selectedColor, selectedCable)) {
+            const firstCable = (product.cables || []).find(c => isVariantInStock(product, selectedColor, c));
+            if (firstCable) selectedCable = firstCable;
+          }
           renderSelectors(product);
-          updateOrderLinks();
+          updateModalPrice();
           switchVariantImage();
         });
       });
 
-      modalCables.querySelectorAll('.cable-chip').forEach(btn => {
+      modalCables.querySelectorAll('.cable-chip:not([disabled])').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedCable = btn.dataset.cable;
           renderSelectors(product);
@@ -628,8 +665,11 @@
       if (!product) return;
 
       activeProduct = product;
-      selectedColor = (product.colors && product.colors[0]) || 'Default';
-      selectedCable = (product.cables && product.cables[0]) || 'Standard';
+      const firstInStockColor = (product.colors || []).find(c => isColorInStock(product, c));
+      selectedColor = firstInStockColor || (product.colors && product.colors[0]) || 'Default';
+
+      const firstInStockCable = (product.cables || []).find(c => isVariantInStock(product, selectedColor, c));
+      selectedCable = firstInStockCable || (product.cables && product.cables[0]) || 'Standard';
       activeSlide = 0;
 
       modalStatus.textContent = product.status;
@@ -736,7 +776,7 @@
       });
     });
 
-    // Live Google Sheets sync (supports both simple items & new POS cable variants)
+    // Live Google Sheets sync (supports both simple items & per-variant stock/prices)
     async function syncShopData() {
       if (!SHOP_API_URL) return;
       try {
@@ -766,30 +806,53 @@
 
           if (variants.length > 0) {
             const newCablePrices = {};
-            let totalStock = 0;
+            const liveVariants = [];
+            let anyInStock = false;
 
             variants.forEach(v => {
+              const color = String(v.color || 'Default').trim();
               const cable = String(v.cable || '').trim();
               const vPrice = Number(v.price) || 0;
-              const vStock = Number(v.stock) || 0;
-              totalStock += vStock;
-              if (cable && vPrice > 0) {
-                newCablePrices[cable] = vPrice;
+              const vStatus = v.status
+                ? String(v.status).toUpperCase()
+                : ((Number(v.stock) || 0) > 0 ? 'IN STOCK' : 'OUT OF STOCK');
+
+              if (vStatus === 'IN STOCK') anyInStock = true;
+
+              const matchedColor = (prod.colors || []).find(
+                c => c.toLowerCase() === color.toLowerCase()
+              ) || color;
+              const matchedCable = (prod.cables || []).find(
+                c => c.toLowerCase() === cable.toLowerCase()
+              ) || cable;
+
+              liveVariants.push({
+                color: matchedColor,
+                cable: matchedCable,
+                price: vPrice,
+                status: vStatus
+              });
+
+              if (matchedCable && vPrice > 0) {
+                newCablePrices[matchedCable] = vPrice;
               }
             });
 
+            prod.liveVariants = liveVariants;
+
             if (Object.keys(newCablePrices).length > 0) {
               prod.cablePrices = Object.assign({}, prod.cablePrices || {}, newCablePrices);
-              const minPrice = Math.min(...Object.values(newCablePrices));
+              const inStockPrices = liveVariants
+                .filter(v => v.status === 'IN STOCK' && v.price > 0)
+                .map(v => v.price);
+              const minPrice = inStockPrices.length
+                ? Math.min(...inStockPrices)
+                : Math.min(...Object.values(newCablePrices));
               prod.priceNum = minPrice;
               prod.price = formatKs(minPrice);
             }
 
-            if (row.status) {
-              prod.status = String(row.status).toUpperCase();
-            } else {
-              prod.status = totalStock > 0 ? 'IN STOCK' : 'OUT OF STOCK';
-            }
+            prod.status = anyInStock ? 'IN STOCK' : 'OUT OF STOCK';
           } else {
             // Simple item without cable variants
             const basePrice = typeof row.priceNum === 'number'
