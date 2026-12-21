@@ -10,7 +10,7 @@ window.PRODUCTS.push({
   colors: ['silver'],
   cables: ['Type-C to 3.5mm'],
   cableImages: {
-    'Type-C to 3.5mm': 'photos/jcally-jm12/.jpg',
+    'Type-C to 3.5mm': 'photos/jcally-jm12/jm12.jpg',
   },
   images: [
     'photos/jcally-jm12/img1.jpg',
