@@ -14,17 +14,17 @@ window.PRODUCTS.push({
     'Lightning to 3.5mm': 20000
   },
   cableImages: {
-    'Type-C to 3.5mm': 'photos/essager/tc.jpg',
-    'Lightning to 3.5mm': 'photos/essager/lightning.jpg'
+    'Type-C to 3.5mm': 'photos/essager-dac-lshape/tc.jpg',
+    'Lightning to 3.5mm': 'photos/essager-dac-lshape/lightning.jpg'
   },
   images: [
-    'photos/essager/img1.jpg',
-    'photos/essager/img2.jpg',
-    'photos/essager/img3.jpg',
-    'photos/essager/img4.jpg',
-    'photos/essager/img5.jpg',
-    'photos/essager/tc.jpg',
-    'photos/essager/lightning.jpg'
+    'photos/essager-dac-lshape/img1.jpg',
+    'photos/essager-dac-lshape/img2.jpg',
+    'photos/essager-dac-lshape/img3.jpg',
+    'photos/essager-dac-lshape/img4.jpg',
+    'photos/essager-dac-lshape/img5.jpg',
+    'photos/essager-dac-lshape/tc.jpg',
+    'photos/essager-dac-lshape/lightning.jpg'
   ],
   specs: {
     Type: 'DAC Adapter Dongle',
