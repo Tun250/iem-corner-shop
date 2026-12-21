@@ -18,7 +18,9 @@ window.PRODUCTS.push({
     'photos/kz-edx-pro2/img2.jpg',
     'photos/kz-edx-pro2/img3.jpg',
     'photos/kz-edx-pro2/img4.jpg',
-    'photos/kz-edx-pro2/black.jpg'
+    'photos/kz-edx-pro2/black.jpg',
+     'photos/kz-edx-pro2/tc.jpg',
+    
   ],
   specs: {
     Driver: '10mm Super-Linear Dynamic Driver',
