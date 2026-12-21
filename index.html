@@ -584,14 +584,23 @@
       }
     }
 
-    // Per-variant stock helpers
+    // Per-color & per-variant stock helpers
     function isColorInStock(product, color) {
-      if (!product || !Array.isArray(product.liveVariants) || !product.liveVariants.length) {
-        return product.status !== 'OUT OF STOCK';
+      // 1. If product has full variants (Color + Cable)
+      if (product && Array.isArray(product.liveVariants) && product.liveVariants.length) {
+        return product.liveVariants.some(
+          v => v.color.toLowerCase() === color.toLowerCase() && v.status === 'IN STOCK'
+        );
       }
-      return product.liveVariants.some(
-        v => v.color.toLowerCase() === color.toLowerCase() && v.status === 'IN STOCK'
-      );
+      // 2. If product uses simple colorStatus from the `colors` column (e.g. QKZ AK6 Pro)
+      if (product && product.colorStatus && Object.keys(product.colorStatus).length > 0) {
+        const key = Object.keys(product.colorStatus).find(
+          k => k.toLowerCase() === color.toLowerCase()
+        );
+        if (key) return product.colorStatus[key] === 'IN STOCK';
+      }
+      // 3. Fallback to overall product status
+      return product.status !== 'OUT OF STOCK';
     }
 
     function isVariantInStock(product, color, cable) {
@@ -776,7 +785,7 @@
       });
     });
 
-    // Live Google Sheets sync (supports both simple items & per-variant stock/prices)
+    // Live Google Sheets sync (supports BOTH simple colorStatus items & full variants)
     async function syncShopData() {
       if (!SHOP_API_URL) return;
       try {
@@ -861,6 +870,10 @@
             if (basePrice > 0) {
               prod.priceNum = basePrice;
               prod.price = formatKs(basePrice);
+            }
+
+            if (row.colorStatus && typeof row.colorStatus === 'object') {
+              prod.colorStatus = row.colorStatus;
             }
 
             if (row.status) {
