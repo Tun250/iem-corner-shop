@@ -6,7 +6,7 @@ window.PRODUCTS.push({
   price: '38,000 Ks',
   priceNum: 38000,
   status: 'IN STOCK',
-  description: 'Compact Type-C to 3.5mm Hi-Fi DAC dongle powered by the KT02H20 chip. Supports up to 32-bit/384kHz PCM and DSD128 decoding for clean, hiss-free audio with IEMs and headphones. Built with a sandblasted aluminum alloy shell, silver-plated shielded braided cable, and full support for inline mic and controls.',
+  description: 'Compact Type-C to 3.5mm Hi-Fi DAC dongle with the KT02H20 chip, delivering clean, hiss-free audio and braided durability.',
   colors: ['silver'],
   cables: ['Type-C to 3.5mm'],
   cableImages: {
@@ -21,21 +21,11 @@ window.PRODUCTS.push({
     'photos/jcally-jm12/jm12.jpg',
   ],
   specs: {
-    Type: 'Portable DAC Adapter Dongle',
     'DAC Chip': 'KT02H20',
-    Input: 'USB Type-C',
-    Output: '3.5mm Single-Ended Audio Jack',
-    PCM: 'Up to 32-bit / 384kHz',
-    DSD: 'DSD128',
+    'Input / Output': 'USB Type-C to 3.5mm',
+    'PCM / DSD': '32-bit/384kHz | DSD128',
     'Output Power': '27.5mW @ 32Ω',
-    SNR: '112dB',
-    'Dynamic Range': '113dB',
-    Crosstalk: '-52dB',
-    Distortion: '-87dB',
-    'Frequency Response': '20Hz - 20kHz',
-    Cable: 'Silver-Plated with Foil Shielding & Braided Nylon',
-    Length: '110mm ± 10mm',
-    Weight: '6g',
-    Support: 'Inline Mic & Controls (Calls / Gaming)'
+    'SNR': '112dB',
+    'Support': 'Inline Mic & Controls'
   }
 });
