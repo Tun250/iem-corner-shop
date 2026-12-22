@@ -1,28 +1,28 @@
 window.PRODUCTS.push({
-  id: 'qkz-ak6-pro',
-  name: 'QKZ AK6 Pro',
-  model: 'AK6 Pro',
+  id: 'qkz-ak6-lucky',
+  name: 'QKZ AK6 Lucky',
+  model: 'AK6 Lucky',
   category: 'IEM',
   price: '35,000 Ks',
   priceNum: 35000,
   status: 'IN STOCK',
-  description: 'Punchy bass dynamic driver IEM with detachable 2-pin cable and comfortable over-ear fit for daily music and gaming.',
-  colors: ['Black', 'White', 'Green', 'Purple'],
+  description: 'Dynamic driver IEM with 3-level tuning switches for Bass, High-Res, or Balanced sound, plus a detachable silver-plated cable and HD mic.',
+  colors: ['Black', 'White', 'Green', 'Blue'],
   cables: ['3.5mm With Mic'],
   images: [
-    'photos/qkz-ak6-pro/Img1.jpg',
-    'photos/qkz-ak6-pro/img2.jpg',
-    'photos/qkz-ak6-pro/black.jpg',
-    'photos/qkz-ak6-pro/white.jpg',
-    'photos/qkz-ak6-pro/green.jpg',
-    'photos/qkz-ak6-pro/purple.jpg'
+    'photos/qkz-ak6-lucky/Img1.jpg',
+    'photos/qkz-ak6-lucky/img2.jpg',
+    'photos/qkz-ak6-lucky/black.jpg',
+    'photos/qkz-ak6-lucky/white.jpg',
+    'photos/qkz-ak6-lucky/green.jpg',
+    'photos/qkz-ak6-lucky/blue.jpg'
   ],
   specs: {
-    Driver: '11mm Dynamic Driver',
-    Impedance: '16Ω',
-    Sensitivity: '98dB',
-    Frequency: '20Hz – 40,000Hz',
-    Connector: '0.75mm 2-Pin',
-    Cable: '1.2m Detachable'
+    Driver: '11mm Dynamic Driver (PET Copper Ring)',
+    Tuning: '3-Level Tuning Switch',
+    Impedance: '27Ω ±15%',
+    Sensitivity: '114dB ±3dB',
+    Frequency: '20Hz – 20,000Hz',
+    Connector: '0.75mm 2-Pin Detachable'
   }
 });
