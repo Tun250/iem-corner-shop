@@ -16,8 +16,8 @@ window.PRODUCTS.push({
   // Exact Color + Cable photo switcher (highest priority)
   variantImages: {
     'Black|3.5mm With Mic': 'photos/kz-gale/black.jpg',
-    'Black|Type-C With Mic': 'photos/kz-gale/dtcb.jpg',
-    'White|DSP 3.5mm With Mic': 'photos/kz-gale/white-35.jpg',
+    'Black|DSP Type-C With Mic': 'photos/kz-gale/dtcb.jpg',
+    'White|3.5mm With Mic': 'photos/kz-gale/white.jpg',
     'White|DSP Type-C With Mic': 'photos/kz-gale/dtcw.jpg'
   },
   // Optional fallback if you only have color photos
