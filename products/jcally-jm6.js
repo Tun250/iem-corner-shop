@@ -10,14 +10,14 @@ window.PRODUCTS.push({
   colors: ['blue'],
   cables: ['Type-C to 3.5mm'],
   cableImages: {
-    'Type-C to 3.5mm': 'photos/jcally-jm6/blue.jpg',
+    'Type-C to 3.5mm': 'photos/jcally-jm6/jm6.jpg',
   },
   images: [
     'photos/jcally-jm6/img1.jpg',
     'photos/jcally-jm6/img2.jpg',
     'photos/jcally-jm6/img3.jpg',
     'photos/jcally-jm6/img4.jpg',
-    'photos/jcally-jm6/blue.jpg',
+    'photos/jcally-jm6/jm6.jpg',
   ],
   specs: {
     'DAC Chip': 'CX31993',
