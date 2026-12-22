@@ -30,6 +30,6 @@ window.PRODUCTS.push({
     Type: 'DAC Adapter Dongle',
     Input: 'Type-C / Lightning',
     Output: '3.5mm Audio Jack',
-    Support: 'Inline Mic & Controls'
+    Support: 'Type-C - Mic, Lightning - No Mic'
   }
 });
