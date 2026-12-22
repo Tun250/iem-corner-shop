@@ -10,12 +10,16 @@ window.PRODUCTS.push({
   colors: ['Black', 'White', 'Green', 'Blue'],
   cables: ['3.5mm With Mic'],
   images: [
-    'photos/qkz-ak6-lucky/Img1.jpg',
+    'photos/qkz-ak6-lucky/img1.jpg',
     'photos/qkz-ak6-lucky/img2.jpg',
+      'photos/qkz-ak6-lucky/img3.jpg',
+      'photos/qkz-ak6-lucky/img4.jpg',
+      'photos/qkz-ak6-lucky/img5.jpg',
     'photos/qkz-ak6-lucky/black.jpg',
     'photos/qkz-ak6-lucky/white.jpg',
     'photos/qkz-ak6-lucky/green.jpg',
-    'photos/qkz-ak6-lucky/blue.jpg'
+    'photos/qkz-ak6-lucky/blue.jpg',
+     'photos/qkz-ak6-lucky/purple.jpg',
   ],
   specs: {
     Driver: '11mm Dynamic Driver (PET Copper Ring)',
