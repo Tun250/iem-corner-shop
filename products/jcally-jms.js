@@ -16,8 +16,6 @@ window.PRODUCTS.push({
     'photos/jcally-jms/img1.jpg',
     'photos/jcally-jms/img2.jpg',
     'photos/jcally-jms/img3.jpg',
-    'photos/jcally-jms/img4.jpg',
-    'photos/jcally-jms/img5.jpg',
     'photos/jcally-jms/jms.jpg',
   ],
   specs: {
