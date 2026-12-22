@@ -23,7 +23,7 @@ window.PRODUCTS.push({
   specs: {
     'DAC Chip': 'HD Digital Audio DAC Chip',
     'Input / Output': 'USB Type-C to 3.5mm',
-    'PCM Decoding': 'Up to 24-bit / 48kHz',
+    'PCM Decoding': 'Up to 16-bit / 48kHz',
     'Output Power': '17.5mW @ 32Ω',
     'SNR': '87dB',
     'Support': 'Inline Mic, Calls & Controls'
