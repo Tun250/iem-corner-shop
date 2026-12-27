@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'KZ EDX Lite',
   model: 'EDX Lite',
   category: 'IEM',
-  price: '37,000 Ks',
+  price: ' Ks',
   priceNum: 37000,
   status: 'IN STOCK',
   description: 'Clean V-shaped sound with lightweight ergonomic resin shell and strong vocal clarity.',
@@ -17,6 +17,11 @@ window.PRODUCTS.push({
     'photos/kz-edx-lite/clear.jpg',
     'photos/kz-edx-lite/transparent grey.jpg'
   ],
+  colorImages: {
+    'Transparent Grey': 'photos/kz-edx-lite/transparent grey.jpg',
+    'Clear': 'photos/kz-edx-lite/clear.jpg',
+   
+  },
   specs: {
     Driver: '10mm Super-Linear DD',
     Impedance: '23Ω',
