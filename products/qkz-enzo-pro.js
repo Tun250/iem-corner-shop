@@ -19,7 +19,7 @@ window.PRODUCTS.push({
   ],
   colorImages: {
     'Black': 'photos/qkz-enzo-pro/black.jpg',
-    'White': 'photos/qkz-enzo-pro/white.jpg',
+    'White': 'photos/qkz-enzo-pro/transparent.jpg',
     'Grey': 'photos/qkz-enzo-pro/grey.jpg',
     'Purple': 'photos/qkz-enzo-pro/purple.jpg'
   },
