@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'QKZ AK6 Lucky',
   model: 'AK6 Lucky',
   category: 'IEM',
-  price: '35,000 Ks',
+  price: 'Ks',
   priceNum: 35000,
   status: 'IN STOCK',
   description: 'Dynamic driver IEM with 3-level tuning switches for Bass, High-Res, or Balanced sound, plus a detachable silver-plated cable and HD mic.',
@@ -21,6 +21,12 @@ window.PRODUCTS.push({
     'photos/qkz-ak6-lucky/blue.jpg',
      'photos/qkz-ak6-lucky/purple.jpg',
   ],
+  colorImages: {
+    'Black': 'photos/qkz-ak6-lucky/black.jpg',
+    'White': 'photos/qkz-ak6-lucky/white.jpg',
+    'Green': 'photos/qkz-ak6-lucky/green.jpg',
+    'Blue': 'photos/qkz-ak6-lucky/blue.jpg'
+  },
   specs: {
     Driver: '11mm Dynamic Driver (PET Copper Ring)',
     Tuning: '3-Level Tuning Switch',
