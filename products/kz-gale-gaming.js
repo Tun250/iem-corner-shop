@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'KZ Gale Gaming',
   model: 'Gale Gaming',
   category: 'IEM',
-  price: '75,000 Ks',
+  price: ' Ks',
   priceNum: 75000,
   status: 'IN STOCK',
   description: 'Gaming-tuned dynamic driver IEM with accurate spatial imaging for clear footsteps, low latency, and crisp voice chat.',
