@@ -17,6 +17,13 @@ window.PRODUCTS.push({
     'photos/qkz-ak6-pro/green.jpg',
     'photos/qkz-ak6-pro/purple.jpg'
   ],
+  // Optional fallback if you only have color photos
+  colorImages: {
+    'Black': 'photos/qkz-ak6-pro/black.jpg',
+    'White': 'photos/qkz-ak6-pro/white.jpg',
+    'Green': 'photos/qkz-ak6-pro/green.jpg',
+    'Purple': 'photos/qkz-ak6-propurple.jpg'
+  },
   specs: {
     Driver: '11mm Dynamic Driver',
     Impedance: '16Ω',
