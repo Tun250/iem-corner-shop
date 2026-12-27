@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'CCA CRA Pro',
   model: 'CRA Pro',
   category: 'IEM',
-  price: '80,000 Ks',
+  price: ' Ks',
   priceNum: 80000,
   status: 'IN STOCK',
   description: 'High-sensitivity dynamic driver IEM featuring deep sub-bass extension, airy treble, and a lightweight ergonomic shell.',
@@ -16,6 +16,11 @@ window.PRODUCTS.push({
     'photos/cca-cra-pro/black.jpg',
     'photos/cca-cra-pro/white.jpg'
   ],
+  colorImages: {
+    'Black': 'photos/cca-cra-pro/black.jpg',
+    'White': 'photos/cca-cra-pro/white.jpg',
+   
+  },
   specs: {
     Driver: 'DLC Diaphragm Dynamic Driver',
     Impedance: '23Ω',
