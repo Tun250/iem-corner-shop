@@ -3,11 +3,11 @@ window.PRODUCTS.push({
   name: 'QKZ Enzo Pro',
   model: 'Enzo Pro',
   category: 'IEM',
-  price: '40,000 Ks',
+  price: ' Ks',
   priceNum: 40000,
   status: 'IN STOCK',
   description: 'Balanced dynamic driver IEM delivering clear vocals, natural instrument separation, and smooth, fatigue-free treble.',
-  colors: ['Black', 'Transparent', 'Purple', 'Grey'],
+  colors: ['Black', 'White', 'Purple', 'Grey'],
   cables: ['3.5mm With Mic'],
   images: [
     'photos/qkz-enzo-pro/img1.jpg',
@@ -17,6 +17,12 @@ window.PRODUCTS.push({
     'photos/qkz-enzo-pro/purple.jpg',
     'photos/qkz-enzo-pro/grey.jpg'
   ],
+  colorImages: {
+    'Black': 'photos/qkz-enzo-pro/black.jpg',
+    'White': 'photos/qkz-enzo-pro/white.jpg',
+    'Grey': 'photos/qkz-enzo-pro/grey.jpg',
+    'Purple': 'photos/qkz-enzo-pro/purple.jpg'
+  },
   specs: {
     Driver: '11mm Dynamic Driver',
     Impedance: '16Ω',
