@@ -16,6 +16,11 @@ window.PRODUCTS.push({
     'photos/kz-edx-pro/black.jpg',
     'photos/kz-edx-pro/Transparent.jpg',
   ],
+  colorImages: {
+    'Black': 'photos/kz-edx-pro/black.jpg',
+    'Crystal': 'photos/kz-edx-pro/Transparent.jpg',
+
+  },
   specs: {
     Driver: '10mm Dual-Magnetic DD',
     Impedance: '24Ω',
