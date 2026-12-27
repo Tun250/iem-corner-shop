@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'QKZ ZXT',
   model: 'ZXT',
   category: 'IEM',
-  price: '45,000 Ks',
+  price: ' Ks',
   priceNum: 45000,
   status: 'IN STOCK',
   description: 'Clear treble and balanced bass tuning with sleek translucent shell design.',
