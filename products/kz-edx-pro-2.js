@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'KZ EDX Pro 2',
   model: 'EDX Pro 2',
   category: 'IEM',
-  price: '75,000 Ks',
+  price: ' Ks',
   priceNum: 75000,
   status: 'IN STOCK',
   description: 'Upgraded dual-magnetic dynamic driver IEM offering energetic sound, clean vocals, and a detachable 2-pin cable.',
