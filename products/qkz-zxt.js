@@ -7,7 +7,7 @@ window.PRODUCTS.push({
   priceNum: 45000,
   status: 'IN STOCK',
   description: 'Clear treble and balanced bass tuning with sleek translucent shell design.',
-  colors: ['Black', 'Purple', 'Transparent'],
+  colors: ['Black', 'Purple', 'White'],
   cables: ['3.5mm With Mic'],
   images: [
     'photos/qkz-zxt/img1.png',
@@ -16,6 +16,11 @@ window.PRODUCTS.push({
     'photos/qkz-zxt/transparent.jpg',
     'photos/qkz-zxt/purple.jpg'
   ],
+  colorImages: {
+    'Black': 'photos/qkz-zxt/black.jpg',
+    'White': 'photos/qkz-zxt/transparent.jpg',
+    'Purple': 'photos/qkz-zxt/purple.jpg'
+  },
   specs: {
     Driver: '10mm Dynamic Driver',
     Impedance: '17Ω',
