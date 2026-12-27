@@ -3,7 +3,7 @@ window.PRODUCTS.push({
   name: 'QKZ AK6 Pro',
   model: 'AK6 Pro',
   category: 'IEM',
-  price: '35,000 Ks',
+  price: ' Ks',
   priceNum: 35000,
   status: 'IN STOCK',
   description: 'Punchy bass dynamic driver IEM with detachable 2-pin cable and comfortable over-ear fit for daily music and gaming.',
@@ -22,7 +22,7 @@ window.PRODUCTS.push({
     'Black': 'photos/qkz-ak6-pro/black.jpg',
     'White': 'photos/qkz-ak6-pro/white.jpg',
     'Green': 'photos/qkz-ak6-pro/green.jpg',
-    'Purple': 'photos/qkz-ak6-propurple.jpg'
+    'Purple': 'photos/qkz-ak6-pro/purple.jpg'
   },
   specs: {
     Driver: '11mm Dynamic Driver',
