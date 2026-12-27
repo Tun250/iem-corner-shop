@@ -17,6 +17,12 @@ window.PRODUCTS.push({
     'photos/kz-zsn-pro/purple.jpg',
     'photos/kz-zsn-pro/grey.jpg'
   ],
+  colorImages: {
+    'Grey': 'photos/kz-zsn-pro/grey.jpg',
+    'Blue': 'photos/kz-zsn-pro/blue.jpg',
+  
+    'Purple': 'photos/kz-zsn-pro/purple.jpg'
+  },
   specs: {
     Driver: '10mm Dynamic + 1 Balanced Armature',
     Impedance: '24Ω',
