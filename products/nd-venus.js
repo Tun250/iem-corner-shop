@@ -16,6 +16,10 @@ window.PRODUCTS.push({
     'photos/nd-venus/img4.jpg',
     'photos/nd-venus/black.jpg'
   ],
+  colorImages: {
+    'Black': 'photos/nd-venus/black.jpg',
+   
+  },
   specs: {
     Driver: 'Dynamic Driver',
     Impedance: '26Ω',
